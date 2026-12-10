@@ -288,6 +288,71 @@
         </div>
       </div>
     </section>
+    <section class="online-planner" id="online-planner" aria-labelledby="online-planner-title">
+      <div class="container">
+        <header class="section-heading" data-reveal>
+          <p class="eyebrow section-heading__eyebrow"><span class="eyebrow__line"></span> От идеи к проекту</p>
+          <h2 class="section-heading__title" id="online-planner-title">Просчитай онлайн</h2>
+          <p class="section-heading__description">Создайте свой проект мебели: выберите размеры, цвет фасадов и фурнитуру, адаптируйте комплектацию под ваше пространство.</p>
+        </header>
+        <div class="online-planner__layout">
+          <div class="online-planner__intro" data-reveal>
+            <p class="online-planner__statement">Ваше пространство. <em>Ваши решения.</em></p>
+            <p class="online-planner__copy">Не нашли готовый комплект подходящего размера? Соберите индивидуальную конфигурацию — от кухни до системы хранения.</p>
+            <ol class="online-planner__steps">
+              <li><span>01</span><div><h3>Выберите мебель</h3><p>Начните с готового решения или соберите своё.</p></div></li>
+              <li><span>02</span><div><h3>Настройте параметры</h3><p>Размеры, фасады, наполнение и фурнитура.</p></div></li>
+              <li><span>03</span><div><h3>Уточните стоимость</h3><p>Согласуйте комплектацию с фабрикой.</p></div></li>
+            </ol>
+            <button type="button" class="button button--primary online-planner__open" data-dialog="planner">Открыть ИИ-проектировщик <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="planner-preview" data-planner-preview data-reveal>
+            <div class="planner-preview__bar"><span class="planner-preview__name"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> Ваш проект</span><span class="planner-preview__tag">Эскиз / 01</span></div>
+            <div class="planner-preview__drawing">
+              <svg class="planner-preview__scheme" viewBox="0 0 500 268" role="img" aria-labelledby="planner-scheme-title" xmlns="http://www.w3.org/2000/svg">
+                <title id="planner-scheme-title">Условный эскиз мебели с выбранными параметрами</title>
+                <defs><pattern id="planner-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ded8d0" stroke-width=".6"/></pattern></defs>
+                <rect width="500" height="268" fill="url(#planner-grid)"/>
+                <g data-planner-width-group transform="translate(250 0) scale(.85 1) translate(-250 0)" stroke="#726b62" stroke-width="1.15" stroke-linejoin="round">
+                  <g data-planner-kitchen>
+                    <path d="M78 42 100 30H438L416 42Z" fill="#d5c9b9"/><path d="M416 42 438 30V114L416 126Z" fill="#b2a292"/>
+                    <rect x="78" y="42" width="338" height="84" class="planner-preview__facade"/>
+                    <path d="M162.5 42V126M247 42V126M331.5 42V126" fill="none"/>
+                    <g class="planner-preview__handles" fill="none" stroke-width="2"><path d="M149 107V118M175 107V118M318 107V118M344 107V118"/></g>
+                    <path d="M78 170 100 158H438L416 170Z" fill="#d8d1c6"/><path d="M416 170 438 158V221L416 233Z" fill="#b2a292"/>
+                    <rect x="78" y="174" width="338" height="59" class="planner-preview__facade"/>
+                    <rect x="74" y="167" width="346" height="7" fill="#e3ded5"/>
+                    <path d="M162.5 174V233M247 174V233M331.5 174V233M163 194H247M163 214H247" fill="none"/>
+                    <path d="M84 233H410V239H84Z" fill="#8a8175"/>
+                    <g class="planner-preview__handles" fill="none" stroke-width="2"><path d="M100 185H139M188 184H222M188 204H222M188 224H222M270 185H309M355 185H393"/></g>
+                  </g>
+                  <g data-planner-storage hidden>
+                    <path d="M78 42 100 30H438L416 42Z" fill="#d5c9b9"/><path d="M416 42 438 30V221L416 233Z" fill="#b2a292"/>
+                    <rect x="78" y="42" width="338" height="191" class="planner-preview__facade"/>
+                    <path d="M162.5 42V233M247 42V233M331.5 42V233M78 84H416" fill="none"/>
+                    <g class="planner-preview__handles" fill="none" stroke-width="2"><path d="M147 128V154M177 128V154M316 128V154M346 128V154"/></g>
+                    <path d="M84 233H410V239H84Z" fill="#8a8175"/>
+                  </g>
+                  <path d="M78 246V258M416 246V258M78 252H416M78 252L84 249M78 252L84 255M416 252L410 249M416 252L410 255" fill="none" stroke="#a09182" stroke-width=".9"/>
+                </g>
+              </svg>
+              <span class="planner-preview__dimension" data-planner-dimension>2 400 мм</span>
+            </div>
+            <div class="planner-preview__controls">
+              <label class="planner-preview__field"><span class="planner-preview__label">Тип мебели</span><select class="planner-preview__select" data-planner-type><option value="kitchen">Кухня</option><option value="storage">Системы хранения</option></select></label>
+              <label class="planner-preview__field"><span class="planner-preview__label">Ширина <output class="planner-preview__value" data-planner-width-value>2 400 мм</output></span><input class="planner-preview__range" type="range" min="1800" max="3600" step="100" value="2400" data-planner-width aria-label="Ширина мебели в миллиметрах"></label>
+              <fieldset class="planner-preview__field planner-preview__finishes"><legend class="planner-preview__label">Оттенок фасада</legend><div class="planner-preview__swatches">
+                <label class="planner-preview__swatch" title="Светлый"><input type="radio" name="planner-finish" value="light" checked><span class="planner-preview__sample planner-preview__sample--light" aria-hidden="true"></span><span class="planner-preview__swatch-name">Светлый</span></label>
+                <label class="planner-preview__swatch" title="Древесный"><input type="radio" name="planner-finish" value="wood"><span class="planner-preview__sample planner-preview__sample--wood" aria-hidden="true"></span><span class="planner-preview__swatch-name">Древесный</span></label>
+                <label class="planner-preview__swatch" title="Графит"><input type="radio" name="planner-finish" value="graphite"><span class="planner-preview__sample planner-preview__sample--graphite" aria-hidden="true"></span><span class="planner-preview__swatch-name">Графит</span></label>
+              </div></fieldset>
+              <label class="planner-preview__field"><span class="planner-preview__label">Фурнитура</span><select class="planner-preview__select" data-planner-hardware><option value="handles">С ручками</option><option value="plain">Без видимых ручек</option></select></label>
+            </div>
+            <div class="planner-preview__bottom"><p>Параметры и эскиз иллюстративные.</p><button type="button" class="text-link planner-preview__request" data-dialog="callback" data-planner-request>Обсудить расчёт <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer container"><span>PROSTO&UYUTNO · Дизайн-концепция</span></footer>
   <dialog class="dialog" data-modal aria-labelledby="dialog-title"><div class="dialog__inner"><button type="button" class="icon-button dialog__close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><p class="eyebrow"><span class="eyebrow__line"></span> PROSTO&UYUTNO</p><h2 class="dialog__title" id="dialog-title"></h2><p class="dialog__text" data-dialog-text></p><form class="request-form" data-request-form hidden>

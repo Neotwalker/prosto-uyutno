@@ -118,6 +118,11 @@ if (modal) {
     textNode.textContent = isRequest ? (type === 'ready' ? 'Оставьте контакты и пожелания по комплектации мебели.' : type === 'dealers' ? 'Расскажите о вашей компании и интересующем формате сотрудничества.' : 'Оставьте ваши контакты для обсуждения деталей.') : text;
     const commentField = form.querySelector('[data-request-comment]');
     if (commentField) { commentField.hidden = isCallback; commentField.querySelector('textarea').disabled = isCallback; }
+    if (trigger.hasAttribute('data-planner-request')) {
+      titleNode.textContent = 'Обсудить расчёт';
+      textNode.textContent = 'Оставьте контакты и уточните пожелания к выбранной конфигурации.';
+      if (commentField) commentField.querySelector('textarea').value = trigger.dataset.plannerSummary || '';
+    }
     form.querySelector('[data-request-submit]').textContent = isCallback ? 'Заказать звонок' : 'Оставить заявку';
     if (mobileMenuController?.contains(trigger)) {
       previousFocus = mobileMenuController.trigger;
@@ -582,3 +587,38 @@ document.addEventListener('keydown', (event) => {
     if (trigger.matches(':hover, :focus-visible')) trigger.setAttribute('data-tooltip-dismissed', '');
   });
 });
+
+/* Illustrative furniture configuration; no prices or production data are generated. */
+function initPlannerPreview(root) {
+  const type = root.querySelector('[data-planner-type]');
+  const width = root.querySelector('[data-planner-width]');
+  const hardware = root.querySelector('[data-planner-hardware]');
+  const widthValue = root.querySelector('[data-planner-width-value]');
+  const dimension = root.querySelector('[data-planner-dimension]');
+  const widthGroup = root.querySelector('[data-planner-width-group]');
+  const kitchen = root.querySelector('[data-planner-kitchen]');
+  const storage = root.querySelector('[data-planner-storage]');
+  const request = root.querySelector('[data-planner-request]');
+  if (!type || !width || !hardware || !widthValue || !dimension || !widthGroup || !kitchen || !storage || !request) return;
+  const finishNames = { light: 'Светлый', wood: 'Древесный', graphite: 'Графит' };
+  const update = () => {
+    const finish = root.querySelector('input[name="planner-finish"]:checked')?.value || 'light';
+    const size = Number(width.value);
+    const display = `${size.toLocaleString('ru-RU')} мм`;
+    widthValue.textContent = display;
+    dimension.textContent = display;
+    width.setAttribute('aria-valuetext', display);
+    widthGroup.setAttribute('transform', `translate(250 0) scale(${.7 + (size - 1800) / 1800 * .3} 1) translate(-250 0)`);
+    kitchen.toggleAttribute('hidden', type.value !== 'kitchen');
+    storage.toggleAttribute('hidden', type.value !== 'storage');
+    root.classList.toggle('planner-preview--wood', finish === 'wood');
+    root.classList.toggle('planner-preview--graphite', finish === 'graphite');
+    root.classList.toggle('planner-preview--plain', hardware.value === 'plain');
+    request.dataset.plannerSummary = `Предварительная конфигурация:\nТип: ${type.selectedOptions[0].textContent}\nШирина: ${display}\nОттенок фасада: ${finishNames[finish]}\nФурнитура: ${hardware.selectedOptions[0].textContent}`;
+  };
+  root.addEventListener('input', update);
+  root.addEventListener('change', update);
+  update();
+}
+
+document.querySelectorAll('[data-planner-preview]').forEach(initPlannerPreview);
