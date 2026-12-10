@@ -422,7 +422,7 @@ function initReadyCarousel(root) {
     Math.abs(point - position) < Math.abs(points[best] - position) ? index : best, 0);
   let frame = 0;
   let target = null;
-  let settleTimer = 0;
+  let animationFrame = 0;
   let drag = null;
   let suppressClick = false;
 
@@ -445,17 +445,42 @@ function initReadyCarousel(root) {
     if (frame) return;
     frame = requestAnimationFrame(() => { frame = 0; sync(); });
   };
-  const settle = () => {
-    clearTimeout(settleTimer);
-    if (target !== null) {
-      settleTimer = window.setTimeout(() => { target = null; schedule(); }, 180);
-    }
+  const settlingClass = 'ready-carousel__track--settling';
+  const stopAnimation = () => {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    target = null;
+    track.classList.remove(settlingClass);
+    schedule();
   };
   const goTo = (position) => {
-    target = clampScroll(position);
-    track.scrollTo({ left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    cancelAnimationFrame(animationFrame);
+    const from = track.scrollLeft;
+    const destination = clampScroll(position);
+    target = destination;
+    // Keep snap disabled until the controlled animation reaches its destination.
+    // Re-enabling it on pointerup would make the browser jump to a snap point.
+    track.classList.add(settlingClass);
+    const finish = () => {
+      track.scrollTo({ left: destination, behavior: 'instant' });
+      stopAnimation();
+      sync();
+    };
+    if (reducedMotion.matches || Math.abs(destination - from) <= 1) {
+      finish();
+      return;
+    }
+    const duration = 420;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, Math.max(0, (now - start) / duration));
+      if (progress === 1) { finish(); return; }
+      const eased = 1 - Math.pow(1 - progress, 3);
+      track.scrollTo({ left: from + (destination - from) * eased, behavior: 'instant' });
+      animationFrame = requestAnimationFrame(tick);
+    };
     sync();
-    settle();
+    animationFrame = requestAnimationFrame(tick);
   };
   const move = (direction) => {
     const points = snapPoints();
@@ -463,16 +488,11 @@ function initReadyCarousel(root) {
     goTo(points[Math.max(0, Math.min(index + direction, points.length - 1))]);
   };
   const resetTarget = () => {
-    clearTimeout(settleTimer);
-    target = null;
-    schedule();
+    stopAnimation();
   };
   prev.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
-  track.addEventListener('scroll', () => { schedule(); settle(); }, { passive: true });
-  track.addEventListener('scrollend', () => {
-    if (target !== null && Math.abs(track.scrollLeft - target) <= 1) resetTarget();
-  });
+  track.addEventListener('scroll', schedule, { passive: true });
   track.addEventListener('wheel', resetTarget, { passive: true });
   track.addEventListener('keydown', (event) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
@@ -496,10 +516,10 @@ function initReadyCarousel(root) {
     const dx = event.clientX - drag.x;
     if (!drag.active) {
       if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(event.clientY - drag.y)) return;
+      track.classList.add('ready-carousel__track--dragging');
       resetTarget();
       drag.start = track.scrollLeft;
       drag.active = true;
-      track.classList.add('ready-carousel__track--dragging');
       track.setPointerCapture(event.pointerId);
       window.getSelection()?.removeAllRanges();
     }
@@ -522,9 +542,10 @@ function initReadyCarousel(root) {
       index = Math.max(0, Math.min(startIndex + Math.sign(displacement), points.length - 1));
     }
     suppressClick = true;
+    // Transfer snap ownership to goTo before removing the dragging state.
+    goTo(points[index]);
     track.classList.remove('ready-carousel__track--dragging');
     if (track.hasPointerCapture(state.id)) track.releasePointerCapture(state.id);
-    goTo(points[index]);
   }
   window.addEventListener('pointerup', finishDrag);
   window.addEventListener('pointercancel', event => finishDrag(event, true));

@@ -453,7 +453,8 @@ h1, h2, p, figure { margin: 0; }
   .ready-carousel__track { cursor: grab; }
   .ready-carousel__track img { -webkit-user-drag: none; user-select: none; }
 }
-.ready-carousel__track--dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; user-select: none; }
+.ready-carousel__track--dragging, .ready-carousel__track--settling { scroll-snap-type: none; scroll-behavior: auto; }
+.ready-carousel__track--dragging { cursor: grabbing; user-select: none; }
 .ready-carousel__track--dragging * { cursor: grabbing; user-select: none; }
 
 .ready-card { min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
