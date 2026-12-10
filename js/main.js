@@ -49,7 +49,7 @@ if (modal) {
     const [title, text] = messages[type];
     const collection = trigger.dataset.readyTitle;
     const isRequest = requestTypes.has(type);
-    const isCallback = type === 'callback' && /звонок/i.test(trigger.textContent);
+    const isCallback = type === 'callback' && (trigger.dataset.requestKind === 'callback' || /звонок/i.test(trigger.textContent));
     form.reset();
     phone.setCustomValidity('');
     name.setCustomValidity('');
@@ -60,6 +60,8 @@ if (modal) {
     const requestTitle = type === 'ready' ? (collection ? `Комплект: ${collection}` : 'Узнать стоимость') : type === 'dealers' ? 'Обсудить сотрудничество' : isCallback ? 'Заказать звонок' : 'Обсудить ваш проект';
     titleNode.textContent = isRequest ? requestTitle : title;
     textNode.textContent = isRequest ? (type === 'ready' ? 'Оставьте контакты и пожелания по комплектации мебели.' : type === 'dealers' ? 'Расскажите о вашей компании и интересующем формате сотрудничества.' : 'Оставьте ваши контакты для обсуждения деталей.') : text;
+    const commentField = form.querySelector('[data-request-comment]');
+    if (commentField) { commentField.hidden = isCallback; commentField.querySelector('textarea').disabled = isCallback; }
     form.querySelector('[data-request-submit]').textContent = isCallback ? 'Заказать звонок' : 'Оставить заявку';
     if (mobileMenuController?.contains(trigger)) {
       previousFocus = mobileMenuController.trigger;

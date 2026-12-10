@@ -21,6 +21,7 @@
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 5.5a5 5 0 0 0-7.1 0L12 6.9l-1.4-1.4a5 5 0 0 0-7.1 7.1L12 21l8.5-8.4a5 5 0 0 0 0-7.1Z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2.1L7.7 10a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.6l3 .5a2 2 0 0 1 2 2.3Z"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7L12 2Z"/></symbol>
     <symbol id="i-assistant" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M2 12v4m20-4v4M9 16h6"/><circle cx="9" cy="11.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="11.5" r=".8" fill="currentColor" stroke="none"/></symbol>
   </defs></svg>
@@ -36,7 +37,7 @@
         <nav class="site-nav" aria-label="Основное меню">
           <a class="site-nav__link site-nav__link--current" href="index.html" aria-current="page">Главная</a>
           <button type="button" class="site-nav__link" data-dialog="about">О нас</button>
-          <a class="site-nav__link" href="#catalog">Каталог</a>
+          <a class="site-nav__link" href="#collections">Каталог</a>
           <button type="button" class="site-nav__link" data-dialog="projects">Наши проекты</button>
           <button type="button" class="site-nav__link" data-dialog="contacts">Контакты</button>
         </nav>
@@ -45,7 +46,8 @@
           <button type="button" class="icon-button site-header__assistant tooltip-trigger" aria-label="ИИ-помощник" data-tooltip="ИИ-помощник" data-dialog="assistant"><svg class="icon" aria-hidden="true"><use href="#i-assistant"/></svg></button>
           <button type="button" class="icon-button tooltip-trigger" aria-label="Избранное" data-tooltip="Избранное" data-dialog="favorites"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           <button type="button" class="icon-button tooltip-trigger" aria-label="Личный кабинет" data-tooltip="Личный кабинет" data-dialog="account"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></button>
-          <button type="button" class="icon-button tooltip-trigger tooltip-trigger--end" aria-label="Корзина" data-tooltip="Корзина" data-dialog="cart"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></button>
+          <button type="button" class="icon-button tooltip-trigger" aria-label="Корзина" data-tooltip="Корзина" data-dialog="cart"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></button>
+          <button type="button" class="icon-button tooltip-trigger tooltip-trigger--end" aria-label="Заказать обратный звонок" data-tooltip="Обратный звонок" data-dialog="callback" data-request-kind="callback"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></button>
         </div>
       </div>
     </div>
@@ -67,10 +69,10 @@
         <h1 class="hero__title" id="hero-title">Мебель для<br>вашего дома<br><em>и бизнеса.</em></h1>
         <p class="hero__description">Создаём корпусную мебель вне времени: чистые линии, природные фактуры и комфорт, продуманный до деталей.</p>
         <div class="hero__actions">
-          <a class="button button--primary" href="#catalog">Перейти в каталог <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="button button--primary" href="#ready-solutions">Смотреть коллекции <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <button class="text-link" type="button" data-dialog="planner">Собрать свой проект <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
         </div>
-        <span class="hero__mark">Всё гениальное просто & уютно.</span>
+        <span class="hero__mark">Все гениальное просто&amp;уютно!</span>
       </div>
       <div class="hero__visual" data-carousel aria-label="Интерьерные референсы фабрики" aria-roledescription="карусель">
         <div class="hero__frames">
@@ -86,7 +88,7 @@
         </div>
       </div>
     </section>
-    <section class="audience container" aria-label="Направления работы" id="catalog">
+    <section class="audience container" aria-label="Направления работы">
       <a class="audience__item" href="#ready-solutions"><span class="audience__number">01</span><span><strong>Готовые решения</strong><small>Коллекции для вашего дома</small></span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
       <button class="audience__item" type="button" data-dialog="planner"><span class="audience__number">02</span><span><strong>Мебель на заказ</strong><small>По вашим размерам и материалам</small></span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
       <button class="audience__item" type="button" data-dialog="dealers"><span class="audience__number">03</span><span><strong>Для бизнеса</strong><small>Отели, офисы и дилеры</small></span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
@@ -210,14 +212,14 @@
           <div class="ready-carousel__toolbar">
             <p class="ready-carousel__label">Примеры коллекций</p>
             <div class="ready-carousel__controls" data-ready-controls hidden>
-              <span class="ready-carousel__counter" data-ready-counter aria-live="polite">01–03 / 05</span>
+              <span class="ready-carousel__counter" data-ready-counter aria-live="polite">01–03 / 06</span>
               <button class="ready-carousel__arrow" type="button" data-ready-prev aria-controls="ready-track" aria-label="Предыдущие решения"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
               <button class="ready-carousel__arrow" type="button" data-ready-next aria-controls="ready-track" aria-label="Следующие решения"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
             </div>
           </div>
           <div class="ready-carousel__track" id="ready-track" data-ready-track tabindex="0" aria-label="Листайте фотографии мебели">
           <article class="ready-card" data-ready-card>
-            <div class="ready-card__visual"><img src="assets/images/ready-kitchen.webp" width="468" height="466" alt="Кухня с островом, графитовыми фасадами и древесными панелями" loading="lazy" decoding="async"></div>
+            <div class="ready-card__visual"><img src="assets/images/ready-kitchen.webp" width="1200" height="1500" alt="Кухня со светлыми фасадами и древесной фактурой" loading="lazy" decoding="async"></div>
             <div class="ready-card__body">
               <span class="ready-card__number">01</span>
               <div><h3 class="ready-card__title">Кухня</h3><p class="ready-card__description">Фасады, корпуса и кухонные модули.</p></div>
@@ -225,7 +227,7 @@
             </div>
           </article>
           <article class="ready-card" data-ready-card>
-            <div class="ready-card__visual"><img src="assets/images/ready-workspace.webp" width="762" height="952" alt="Стол у окна и встроенные шкафы" loading="lazy" decoding="async"></div>
+            <div class="ready-card__visual"><img src="assets/images/ready-workspace.webp" width="960" height="1280" alt="Рабочий стол и шкафы в домашнем кабинете" loading="lazy" decoding="async"></div>
             <div class="ready-card__body">
               <span class="ready-card__number">02</span>
               <div><h3 class="ready-card__title">Рабочая зона и хранение</h3><p class="ready-card__description">Стол и встроенные системы хранения.</p></div>
@@ -233,7 +235,7 @@
             </div>
           </article>
           <article class="ready-card" data-ready-card>
-            <div class="ready-card__visual"><img src="assets/images/ready-bathroom.webp" width="405" height="515" alt="Ванная с мебелью под раковиной и встроенным шкафом" loading="lazy" decoding="async"></div>
+            <div class="ready-card__visual"><img src="assets/images/ready-bathroom.webp" width="1200" height="1500" alt="Тумба под раковиной и мебель в санузле" loading="lazy" decoding="async"></div>
             <div class="ready-card__body">
               <span class="ready-card__number">03</span>
               <div><h3 class="ready-card__title">Мебель для ванной</h3><p class="ready-card__description">Тумба под раковину и система хранения.</p></div>
@@ -241,7 +243,7 @@
             </div>
           </article>
           <article class="ready-card" data-ready-card>
-            <div class="ready-card__visual"><img src="assets/images/ready-living.webp" width="732" height="420" alt="Гостиная с ТВ-зоной и стеновыми панелями" loading="lazy" decoding="async"></div>
+            <div class="ready-card__visual"><img src="assets/images/ready-living.webp" width="1200" height="1500" alt="ТВ-зона со встроенной мебелью и тумбой" loading="lazy" decoding="async"></div>
             <div class="ready-card__body">
               <span class="ready-card__number">04</span>
               <div><h3 class="ready-card__title">Гостиная</h3><p class="ready-card__description">Мебельная композиция и ТВ-зона.</p></div>
@@ -249,11 +251,19 @@
             </div>
           </article>
           <article class="ready-card" data-ready-card>
-            <div class="ready-card__visual"><img src="assets/images/ready-bedroom.webp" width="469" height="467" alt="Спальня со стеновыми панелями и гардеробной" loading="lazy" decoding="async"></div>
+            <div class="ready-card__visual"><img src="assets/images/ready-bedroom.webp" width="735" height="1103" alt="Кровать, изголовье и встроенные полки в спальне" loading="lazy" decoding="async"></div>
             <div class="ready-card__body">
               <span class="ready-card__number">05</span>
-              <div><h3 class="ready-card__title">Спальня и хранение</h3><p class="ready-card__description">Мебель для спальни и гардеробная.</p></div>
-              <button type="button" class="ready-card__action text-link" data-dialog="ready" data-ready-title="Спальня и хранение" aria-label="Уточнить комплект: Спальня и хранение">Уточнить комплект <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
+              <div><h3 class="ready-card__title">Спальня</h3><p class="ready-card__description">Кровати, изголовья и прикроватная мебель.</p></div>
+              <button type="button" class="ready-card__action text-link" data-dialog="ready" data-ready-title="Спальня" aria-label="Уточнить комплект: Спальня">Уточнить комплект <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
+            </div>
+          </article>
+          <article class="ready-card ready-card--product" data-ready-card>
+            <div class="ready-card__visual"><img src="assets/images/ready-teen.webp" width="1006" height="1500" alt="Комплект мебели для подростков в сине-серых оттенках из каталога фабрики" loading="lazy" decoding="async"></div>
+            <div class="ready-card__body">
+              <span class="ready-card__number">06</span>
+              <div><h3 class="ready-card__title">Коллекция для подростков</h3><p class="ready-card__description">Кровать с подъёмным механизмом, письменный стол, комод, шкаф и прикроватные тумбы.</p></div>
+              <button type="button" class="ready-card__action text-link" data-dialog="ready" data-ready-title="Коллекция для подростков" aria-label="Уточнить комплект: Коллекция для подростков">Уточнить комплект <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
             </div>
           </article>
           </div>
@@ -262,7 +272,7 @@
           <div class="ready-benefits__intro">
             <h3 class="ready-benefits__title">Что вы получаете</h3>
             <p class="ready-benefits__statement">Готовое решение в едином стиле, <em>адаптированное под вас.</em></p>
-            <p class="ready-benefits__description">Выберите подходящую коллекцию, определите состав комплекта, размеры, цвет и фурнитуру, затем уточните стоимость заказа.</p>
+            <p class="ready-benefits__description">Мы создали прозрачный процесс без лишних согласований: выберите коллекцию, определите состав комплекта, размеры, цвет и фурнитуру, затем уточните стоимость и сроки заказа.</p>
             <div class="ready-benefits__actions">
               <button type="button" class="button button--primary ready-benefits__action" data-dialog="ready">Уточнить стоимость <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
               <button type="button" class="text-link" data-dialog="planner">Собрать свой комплект <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
@@ -272,7 +282,7 @@
               <li class="ready-benefits__item"><span class="ready-benefits__number">01</span><div><h4 class="ready-benefits__name">Единая коллекция</h4><p>Мебель стандартных размеров в одной стилистике. Все позиции сочетаются между собой.</p></div></li>
               <li class="ready-benefits__item"><span class="ready-benefits__number">02</span><div><h4 class="ready-benefits__name">Гибкая кастомизация</h4><p>Выбор размеров, цвета и фурнитуры с учётом особенностей вашего объекта.</p></div></li>
               <li class="ready-benefits__item"><span class="ready-benefits__number">03</span><div><h4 class="ready-benefits__name">Свобода конфигурации</h4><p>Формируйте заказ самостоятельно: добавляйте в корзину только те позиции коллекции, которые нужны именно вам.</p></div></li>
-              <li class="ready-benefits__item"><span class="ready-benefits__number">04</span><div><h4 class="ready-benefits__name">Полный сервис</h4><p>Условия бережной доставки и профессиональной сборки согласуем при оформлении заказа.</p></div></li>
+              <li class="ready-benefits__item"><span class="ready-benefits__number">04</span><div><h4 class="ready-benefits__name">Полный сервис</h4><p>Поможем организовать бережную доставку и профессиональную сборку. Условия и сроки согласуем при оформлении заказа.</p></div></li>
               <li class="ready-benefits__item"><span class="ready-benefits__number">05</span><div><h4 class="ready-benefits__name">Идеальный баланс</h4><p>Продуманные размеры, эргономика и эстетика в каждом комплекте.</p></div></li>
           </ol>
         </div>
