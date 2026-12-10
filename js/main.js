@@ -1,5 +1,6 @@
 const modal = document.querySelector('[data-modal]');
 const messages = {
+  assistant: ['ИИ-помощник', 'В полной версии сайта помощник сможет ответить на вопросы о мебели, материалах, комплектации и заказах. Сейчас это демонстрация интерфейса — ИИ-сервис ещё не подключён.'],
   ready: ['Стоимость готового решения', 'Каталог и цены формируются. Для уточнения состава комплекта и стоимости свяжитесь с фабрикой: +7 (991) 588-37-62.'],
   callback: ['Обсудить ваш проект', 'В будущем здесь будет форма обратного звонка. Контакт фабрики: +7 (991) 588-37-62.'],
   about: ['Мебельная фабрика', 'PROSTO&UYUTNO — российский производитель корпусной мебели для дома и бизнеса. Раздел о производстве предусмотрен в полной версии сайта.'],
@@ -18,8 +19,11 @@ if (modal) {
     const trigger = event.target.closest('[data-dialog]');
     if (!trigger || !messages[trigger.dataset.dialog]) return;
     const [title, text] = messages[trigger.dataset.dialog];
-    modal.querySelector('#dialog-title').textContent = title;
-    modal.querySelector('[data-dialog-text]').textContent = text;
+    const collection = trigger.dataset.readyTitle;
+    modal.querySelector('#dialog-title').textContent = collection ? `Комплект: ${collection}` : title;
+    modal.querySelector('[data-dialog-text]').textContent = collection
+      ? 'Каталог формируется. Состав комплекта, размеры, цвет, фурнитуру и стоимость можно уточнить у фабрики: +7 (991) 588-37-62. Онлайн-заказы пока не подключены.'
+      : text;
     if (mobileMenuController?.contains(trigger)) {
       previousFocus = mobileMenuController.trigger;
       mobileMenuController.close({ immediate: true, restoreFocus: false });
