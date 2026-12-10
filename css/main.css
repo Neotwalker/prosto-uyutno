@@ -447,11 +447,20 @@ h1, h2, p, figure { margin: 0; }
 .ready-carousel__track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--ready-gap) * 2) / 3); gap: var(--ready-gap); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 5px; }
 .ready-carousel__track::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .ready-carousel__track:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 4px; }
+/* Keep hover transforms inside the scrollable bounds; mouse drag is opt-in. */
+.ready-card__action { overflow: clip; }
+@media (any-pointer: fine) {
+  .ready-carousel__track { cursor: grab; }
+  .ready-carousel__track img { -webkit-user-drag: none; user-select: none; }
+}
+.ready-carousel__track--dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; user-select: none; }
+.ready-carousel__track--dragging * { cursor: grabbing; user-select: none; }
+
 .ready-card { min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
 .ready-card__visual { overflow: hidden; background: var(--muted); aspect-ratio: 4 / 5; }
 .ready-card__visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .ready-card__body { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: baseline; gap: 8px 14px; padding: 16px 0 0; }
-.ready-card__action.text-link { grid-column: 1 / -1; width: 100%; min-height: 44px; justify-content: space-between; border-bottom: 1px solid var(--line); text-align: left; font-size: 13px; transition: color var(--fast) var(--ease), border-color var(--normal) var(--ease); }
+.ready-card__action.text-link { grid-column: 1 / -1; width: 100%; min-height: 44px; padding-inline-end: 4px; outline-offset: -2px; justify-content: space-between; border-bottom: 1px solid var(--line); text-align: left; font-size: 13px; transition: color var(--fast) var(--ease), border-color var(--normal) var(--ease); }
 .ready-card__action:is(:hover, :focus-visible) { border-color: var(--accent-strong); }
 .ready-card__number { color: var(--accent-strong); font-size: 12px; font-variant-numeric: tabular-nums; }
 .ready-card__title { margin: 0; font: 500 clamp(23px, 2.2vw, 32px)/1.15 var(--font-display); }

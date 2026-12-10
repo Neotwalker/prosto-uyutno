@@ -399,7 +399,7 @@ function initReveals() {
 
 initReveals();
 
-/* Ready solutions: native touch scrolling, keyboard and arrow controls. */
+/* Ready solutions: native touch scrolling, mouse drag, keyboard and arrow controls. */
 function initReadyCarousel(root) {
   const track = root.querySelector('[data-ready-track]');
   const cards = [...root.querySelectorAll('[data-ready-card]')];
@@ -411,7 +411,21 @@ function initReadyCarousel(root) {
 
   const format = (n) => String(n).padStart(2, '0');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+  const clampScroll = (value) => Math.max(0, Math.min(value, maxScroll()));
+  const snapPoints = () => {
+    const first = cards[0].getBoundingClientRect().left;
+    const points = cards.map(card => clampScroll(card.getBoundingClientRect().left - first));
+    return points.filter((point, index) => !index || point - points[index - 1] > 1);
+  };
+  const nearestIndex = (points, position) => points.reduce((best, point, index) =>
+    Math.abs(point - position) < Math.abs(points[best] - position) ? index : best, 0);
   let frame = 0;
+  let target = null;
+  let settleTimer = 0;
+  let drag = null;
+  let suppressClick = false;
+
   const sync = () => {
     const rect = track.getBoundingClientRect();
     const visible = cards.map((card, index) => {
@@ -423,30 +437,109 @@ function initReadyCarousel(root) {
     const last = visible[visible.length - 1] || first;
     const label = `${format(first)}${first !== last ? '–' + format(last) : ''} / ${format(cards.length)}`;
     if (counter.textContent !== label) counter.textContent = label;
-    prev.disabled = track.scrollLeft <= 1;
-    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+    const position = target ?? track.scrollLeft;
+    prev.disabled = position <= 1;
+    next.disabled = position >= maxScroll() - 1;
   };
   const schedule = () => {
     if (frame) return;
     frame = requestAnimationFrame(() => { frame = 0; sync(); });
   };
+  const settle = () => {
+    clearTimeout(settleTimer);
+    if (target !== null) {
+      settleTimer = window.setTimeout(() => { target = null; schedule(); }, 180);
+    }
+  };
+  const goTo = (position) => {
+    target = clampScroll(position);
+    track.scrollTo({ left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    sync();
+    settle();
+  };
   const move = (direction) => {
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    const step = cards[0].getBoundingClientRect().width + gap;
-    track.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    const points = snapPoints();
+    const index = nearestIndex(points, target ?? track.scrollLeft);
+    goTo(points[Math.max(0, Math.min(index + direction, points.length - 1))]);
+  };
+  const resetTarget = () => {
+    clearTimeout(settleTimer);
+    target = null;
+    schedule();
   };
   prev.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
-  track.addEventListener('scroll', schedule, { passive: true });
+  track.addEventListener('scroll', () => { schedule(); settle(); }, { passive: true });
+  track.addEventListener('scrollend', () => {
+    if (target !== null && Math.abs(track.scrollLeft - target) <= 1) resetTarget();
+  });
+  track.addEventListener('wheel', resetTarget, { passive: true });
   track.addEventListener('keydown', (event) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
     if (event.key === 'Home' || event.key === 'End') {
-      track.scrollTo({ left: event.key === 'Home' ? 0 : track.scrollWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      goTo(event.key === 'Home' ? 0 : maxScroll());
     } else move(event.key === 'ArrowRight' ? 1 : -1);
   });
-  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(track);
-  else window.addEventListener('resize', schedule);
+
+  // Mouse only: touch and trackpad keep their native scrolling behavior.
+  const interactive = 'button, a, input, select, textarea, [contenteditable], [role="button"]';
+  track.addEventListener('pointerdown', (event) => {
+    suppressClick = false;
+    if (event.pointerType !== 'mouse') { resetTarget(); return; }
+    if (event.button !== 0 || !event.isPrimary || event.target.closest(interactive) || !maxScroll()) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, start: track.scrollLeft, active: false };
+  });
+  window.addEventListener('pointermove', (event) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    if (!(event.buttons & 1)) { finishDrag(event); return; }
+    const dx = event.clientX - drag.x;
+    if (!drag.active) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(event.clientY - drag.y)) return;
+      resetTarget();
+      drag.start = track.scrollLeft;
+      drag.active = true;
+      track.classList.add('ready-carousel__track--dragging');
+      track.setPointerCapture(event.pointerId);
+      window.getSelection()?.removeAllRanges();
+    }
+    event.preventDefault();
+    track.scrollTo({ left: clampScroll(drag.start - dx), behavior: 'instant' });
+    schedule();
+  });
+  function finishDrag(event, cancelled = false) {
+    if (!drag || (event && drag.id !== event.pointerId)) return;
+    const state = drag;
+    drag = null;
+    if (!state.active) return;
+    const position = track.scrollLeft;
+    const points = snapPoints();
+    let index = nearestIndex(points, position);
+    const displacement = position - state.start;
+    const startIndex = nearestIndex(points, state.start);
+    // A deliberate short swipe advances one card instead of snapping back.
+    if (!cancelled && Math.abs(displacement) >= 48 && index === startIndex) {
+      index = Math.max(0, Math.min(startIndex + Math.sign(displacement), points.length - 1));
+    }
+    suppressClick = true;
+    track.classList.remove('ready-carousel__track--dragging');
+    if (track.hasPointerCapture(state.id)) track.releasePointerCapture(state.id);
+    goTo(points[index]);
+  }
+  window.addEventListener('pointerup', finishDrag);
+  window.addEventListener('pointercancel', event => finishDrag(event, true));
+  track.addEventListener('lostpointercapture', event => finishDrag(event, true));
+  window.addEventListener('blur', () => finishDrag(null, true));
+  track.addEventListener('dragstart', event => { if (event.target.closest('img')) event.preventDefault(); });
+  track.addEventListener('click', event => {
+    if (!suppressClick || !event.detail) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+
+  if ('ResizeObserver' in window) new ResizeObserver(resetTarget).observe(track);
+  else window.addEventListener('resize', resetTarget);
   controls.hidden = false;
   sync();
 }
