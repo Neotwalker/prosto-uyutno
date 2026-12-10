@@ -345,8 +345,8 @@ h1, h2, p, figure { margin: 0; }
   .brand-style__figure--interior .brand-style__image { aspect-ratio: 4 / 5; }
   .brand-style__statement { font-size: clamp(32px, 8vw, 42px); }
   .brand-style__text { margin-top: 20px; padding-top: 18px; }
-  .brand-style__figure--detail { width: 68%; max-width: 280px; }
-  .brand-style__figure--detail .brand-style__image { aspect-ratio: 353 / 588; }
+  .brand-style__figure--detail { width: 100%; max-width: none; justify-self: stretch; }
+  .brand-style__figure--detail .brand-style__image { aspect-ratio: 4 / 5; object-position: center 55%; }
 }
 
 .site-footer { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-block: 22px; font-size: 12px; color: var(--text-muted); }
