@@ -167,6 +167,85 @@ function initMobileMenu() {
 
 mobileMenuController = initMobileMenu();
 
+/* Reveal the navigation when the user reverses the vertical scroll direction. */
+function initScrollHeader() {
+  const header = document.querySelector('.site-header');
+  const top = header?.querySelector('.site-header__top');
+  const bar = header?.querySelector('.site-header__bar');
+  if (!header || !top || !bar) return;
+
+  const mobile = matchMedia('(max-width: 1024px)');
+  const root = document.documentElement;
+  const readY = () => Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+  const hiddenClass = 'site-header--scroll-hidden';
+  let lastY = readY();
+  let threshold = 0;
+  let frame = 0;
+  let wasLocked = false;
+
+  const measure = () => {
+    const compact = mobile.matches;
+    const topHeight = top.getBoundingClientRect().height;
+    const barHeight = bar.getBoundingClientRect().height;
+    if (!topHeight || (!compact && !barHeight)) return;
+    threshold = compact ? 0 : topHeight;
+    header.style.setProperty('--header-sticky-top', `${-threshold}px`);
+    root.style.setProperty('--header-hide-distance', `${compact ? topHeight : barHeight}px`);
+    header.classList.add('site-header--scroll-ready');
+    if (readY() <= threshold) header.classList.remove(hiddenClass);
+  };
+  const update = () => {
+    frame = 0;
+    if (root.classList.contains('mobile-menu-lock')) {
+      wasLocked = true;
+      return;
+    }
+    const y = readY();
+    if (wasLocked) {
+      wasLocked = false;
+      lastY = y;
+      header.classList.remove(hiddenClass);
+      return;
+    }
+    if (y <= threshold) {
+      header.classList.remove(hiddenClass);
+      lastY = y;
+      return;
+    }
+    const delta = y - lastY;
+    // Accumulate small trackpad movements; ignore fractional scroll jitter.
+    if (Math.abs(delta) < 6) return;
+    header.classList.toggle(hiddenClass, delta > 0);
+    lastY = y;
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  measure();
+  if (lastY > threshold) header.classList.add(hiddenClass);
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', measure, { passive: true });
+  mobile.addEventListener('change', () => {
+    measure();
+    lastY = readY();
+    header.classList.toggle(hiddenClass, lastY > threshold);
+  });
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    observer.observe(top);
+    observer.observe(bar);
+  }
+  // The existing menu temporarily fixes the body and restores its scroll position.
+  document.querySelector('[data-mobile-menu]')?.addEventListener('close', () => {
+    wasLocked = false;
+    lastY = readY();
+    header.classList.remove(hiddenClass);
+  });
+}
+
+initScrollHeader();
+
+
 function initCollectionCard(card) {
   const toggle = card.querySelector('[data-collection-toggle]');
   const panel = card.querySelector('[data-collection-panel]');

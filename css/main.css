@@ -118,8 +118,39 @@ h1, h2, p, figure { margin: 0; }
 .site-nav__link--current::after, .site-nav__link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 .site-header__actions { display: flex; align-items: center; gap: 5px; }
 .site-header__assistant { color: #f1d0c3; }
-/* Shared tooltips: no layout shift, keyboard and pointer support. */
+/* Header layering. */
 .site-header { position: relative; z-index: 2; }
+/* Direction-aware header: keep its original space in the document flow. */
+.site-header--scroll-ready {
+  position: sticky;
+  top: var(--header-sticky-top, 0px);
+  z-index: 10;
+  background: var(--surface);
+  transition: transform var(--normal) var(--ease);
+}
+.site-header--scroll-hidden:not(:has(:focus-visible)) {
+  transform: translateY(calc(-1 * var(--header-hide-distance, 100%)));
+  pointer-events: none;
+}
+.site-header--scroll-hidden:not(:has(:focus-visible)) .tooltip-trigger::after {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+/* The mobile drawer locks the document; keep the visible header in place underneath it. */
+@media (max-width: 1024px) {
+  html.mobile-menu-lock .site-header--scroll-ready {
+    position: fixed;
+    inset: 0 0 auto;
+    transform: none;
+    transition: none;
+  }
+  html.mobile-menu-lock .site-header--scroll-ready + .mobile-menu + main {
+    margin-top: var(--header-hide-distance, 76px);
+  }
+}
+
+/* Shared tooltips: no layout shift, keyboard and pointer support. */
 .tooltip-trigger { position: relative; }
 .tooltip-trigger::after {
   content: attr(data-tooltip);
