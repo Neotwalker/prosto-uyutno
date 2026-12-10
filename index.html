@@ -36,10 +36,10 @@
       <div class="site-header__bar-inner container">
         <nav class="site-nav" aria-label="Основное меню">
           <a class="site-nav__link site-nav__link--current" href="index.html" aria-current="page">Главная</a>
-          <button type="button" class="site-nav__link" data-dialog="about">О нас</button>
-          <a class="site-nav__link" href="#collections">Каталог</a>
-          <button type="button" class="site-nav__link" data-dialog="projects">Наши проекты</button>
-          <button type="button" class="site-nav__link" data-dialog="contacts">Контакты</button>
+          <a class="site-nav__link" href="about.html">О нас</a>
+          <a class="site-nav__link" href="catalog.html">Каталог</a>
+          <a class="site-nav__link" href="projects.html">Наши проекты</a>
+          <a class="site-nav__link" href="contacts.html">Контакты</a>
         </nav>
         <div class="site-header__actions">
           <button class="site-header__planner" type="button" data-dialog="planner"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Собрать проект</span></button>
@@ -294,6 +294,13 @@
       <label class="request-form__field"><span class="request-form__label">Ваше имя <span aria-hidden="true">*</span></span><input class="request-form__input" type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" maxlength="80" required></label>
       <label class="request-form__field"><span class="request-form__label">Телефон <span aria-hidden="true">*</span></span><input class="request-form__input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" maxlength="24" required></label>
       <label class="request-form__field" data-request-comment><span class="request-form__label">Комментарий <span class="request-form__optional">(необязательно)</span></span><textarea class="request-form__input request-form__input--textarea" name="comment" rows="3" maxlength="1000" placeholder="Расскажите о вашем проекте"></textarea></label>
+      <div class="request-form__consent">
+        <input class="request-form__checkbox" type="checkbox" id="request-consent" name="consent" value="yes" required aria-describedby="request-policy">
+        <div class="request-form__consent-copy">
+          <label for="request-consent">Даю согласие на обработку персональных данных.</label>
+          <a class="request-form__policy" id="request-policy" href="#" data-policy-placeholder>Политика обработки персональных данных</a>
+        </div>
+      </div>
       <button class="button button--primary request-form__submit" type="submit"><span data-request-submit>Оставить заявку</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </form>
     <div class="request-form__result" data-request-result hidden role="status" tabindex="-1"><p class="request-form__result-title">Форма заполнена</p><p>Проверка пройдена. В тестовой версии заявка не отправлена.</p><button class="button button--primary request-form__submit" type="button" data-close>Вернуться к странице <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>

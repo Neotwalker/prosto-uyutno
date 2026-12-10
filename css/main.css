@@ -508,6 +508,40 @@ html:has(.dialog[open]) { overflow: hidden; }
 .request-form__input::placeholder { color: var(--text-muted); opacity: .8; }
 .request-form__input:focus { outline: none; border-color: var(--accent-strong); box-shadow: 0 0 0 1px var(--accent-strong); }
 .request-form__input--textarea { resize: vertical; min-height: 84px; max-height: 220px; }
+/* Required consent — native checkbox with a custom animated appearance. */
+.request-form__consent { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; gap: 12px; color: var(--text-muted); font-size: 13px; line-height: 1.55; }
+.request-form__checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1px solid var(--text-muted);
+  border-radius: 2px;
+  background: var(--surface);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color var(--normal) var(--ease), border-color var(--normal) var(--ease), box-shadow var(--fast) var(--ease);
+}
+.request-form__checkbox::before {
+  content: '';
+  width: 6px;
+  height: 11px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg) scale(.5);
+  opacity: 0;
+  transition: transform var(--normal) var(--ease), opacity var(--fast) var(--ease);
+}
+.request-form__checkbox:checked { background: var(--accent-strong); border-color: var(--accent-strong); }
+.request-form__checkbox:checked::before { transform: translateY(-1px) rotate(45deg) scale(1); opacity: 1; }
+.request-form__checkbox:is(:hover, :focus-visible) { border-color: var(--accent-strong); box-shadow: 0 0 0 3px rgb(146 82 71 / .12); }
+.request-form__checkbox:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+.request-form__consent-copy label { cursor: pointer; }
+.request-form__policy { display: inline; color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; transition: color var(--fast) var(--ease); }
+.request-form__policy:is(:hover, :focus-visible) { color: var(--text); }
 .request-form__submit { width: 100%; }
 .request-form__result { display: grid; gap: 16px; margin-top: 24px; color: var(--text-muted); }
 .request-form__result-title { font: 500 28px/1.15 var(--font-display); color: var(--text); }
@@ -636,3 +670,6 @@ html:has(.dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
 
 .request-form__field[hidden] { display: none; }
+
+/* Temporary standalone page layout; shared header, form and design tokens. */
+.page-preview { padding-block: var(--section-space); min-height: 50vh; }
