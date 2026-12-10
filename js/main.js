@@ -270,3 +270,19 @@ function initReadyCarousel(root) {
 }
 
 document.querySelectorAll('[data-ready-carousel]').forEach(initReadyCarousel);
+
+/* Dismiss visible tooltips without affecting modal keyboard handling. */
+const tooltipTriggers = document.querySelectorAll('[data-tooltip]');
+tooltipTriggers.forEach((trigger) => {
+  const reset = () => trigger.removeAttribute('data-tooltip-dismissed');
+  trigger.addEventListener('pointerenter', reset);
+  trigger.addEventListener('pointerleave', reset);
+  trigger.addEventListener('blur', reset);
+  trigger.addEventListener('click', () => trigger.setAttribute('data-tooltip-dismissed', ''));
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  tooltipTriggers.forEach((trigger) => {
+    if (trigger.matches(':hover, :focus-visible')) trigger.setAttribute('data-tooltip-dismissed', '');
+  });
+});
