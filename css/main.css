@@ -180,6 +180,44 @@ h1, h2, p, figure { margin: 0; }
   .collection-card__headline { margin-top: 8px; }
   .collection-card__description { margin-top: 8px; font-size: 13px; }
 }
+/* Client segments — B2C / B2B. */
+.client-segments { padding-block: 80px 88px; background: var(--warm); margin-bottom: 80px; }
+.client-segments__heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: end; gap: 24px 48px; margin-bottom: 36px; }
+.client-segments__title { margin-top: 15px; font: 400 clamp(35px, 3.25vw, 54px)/1.1 var(--font-display); letter-spacing: -.035em; }
+.client-segments__intro { color: var(--text-muted); font-size: 15px; line-height: 1.65; }
+.client-segments__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.client-card { min-width: 0; display: flex; flex-direction: column; background: var(--surface); }
+.client-card__visual { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: var(--muted); }
+.client-card__visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.client-card__visual--business img { object-position: 54% 50%; }
+.client-card__label { position: absolute; top: 18px; left: 18px; padding: 9px 13px; background: var(--surface); color: var(--accent-strong); font-size: 11px; font-weight: 600; letter-spacing: .12em; }
+.client-card__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 2.8vw, 40px); }
+.client-card__title { margin: 0; font: 400 clamp(27px, 2.55vw, 42px)/1.15 var(--font-display); letter-spacing: -.025em; }
+.client-card__lead { margin-top: 16px; font-size: 16px; line-height: 1.55; }
+.client-card__description { margin-top: 12px; color: var(--text-muted); font-size: 15px; line-height: 1.65; }
+.client-card__list { list-style: none; padding: 0; margin: 22px 0 28px; width: 100%; }
+.client-card__list--private { display: flex; flex-wrap: wrap; gap: 8px; }
+.client-card__list--private li { border: 1px solid var(--line); padding: 8px 12px; font-size: 13px; color: var(--text-muted); }
+.client-card__list--business { border-top: 1px solid var(--line); }
+.client-card__list--business li { display: grid; gap: 3px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.client-card__list--business strong { font-size: 14px; font-weight: 600; }
+.client-card__list--business span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.client-card__action.text-link { margin-top: auto; width: 100%; justify-content: space-between; min-height: 50px; border-top: 1px solid var(--line); font-size: 15px; transition: color var(--fast) var(--ease), border-color var(--normal) var(--ease); }
+.client-card__action:is(:hover, :focus-visible) { border-color: var(--accent-strong); }
+@media (max-width: 991px) {
+  .client-segments__heading { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: 24px; }
+  .client-card__visual { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 767px) {
+  .client-segments { padding-block: 52px 56px; margin-bottom: 56px; }
+  .client-segments__heading { grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px; }
+  .client-segments__grid { grid-template-columns: 1fr; gap: 20px; }
+  .client-card__body { padding: 24px; }
+}
+@media (max-width: 479px) {
+  .client-card__body { padding: 20px; }
+  .client-card__label { top: 12px; left: 12px; }
+}
 .site-footer { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-block: 22px; font-size: 12px; color: var(--text-muted); }
 .dialog { width: min(520px,calc(100% - 32px)); max-height: calc(100% - 40px); padding: 0; color: var(--text); background: var(--warm); border: 1px solid var(--line); }
 .dialog::backdrop { background: rgb(26 25 23 / .58); }
@@ -267,7 +305,7 @@ h1, h2, p, figure { margin: 0; }
 /* Progressive enhancement: content remains visible when scroll-driven animation is unavailable. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .collections__heading, .collection-card { animation: section-in linear both; animation-timeline: view(); animation-range: entry 0% entry 36%; }
+    .collections__heading, .collection-card, .client-segments__heading, .client-card { animation: section-in linear both; animation-timeline: view(); animation-range: entry 0% entry 36%; }
   }
 }
 @keyframes section-in { from { opacity: .72; transform: translateY(14px); } to { opacity: 1; transform: none; } }
