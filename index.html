@@ -28,7 +28,7 @@
       <a class="site-header__logo" href="index.html" aria-label="PROSTO&UYUTNO — главная"><img src="assets/images/logo.webp" width="880" height="185" alt="PROSTO&UYUTNO, мебельная фабрика"></a>
       <p class="site-header__location">Собственное производство<br><span>Московская область</span></p>
       <div class="site-header__contact"><a class="site-header__phone" href="tel:+79915883762">+7 (991) 588-37-62</a><button type="button" class="site-header__callback" data-dialog="callback">Заказать звонок <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button></div>
-      <button class="icon-button site-header__menu" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav" data-menu><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <button class="icon-button site-header__menu" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu" aria-haspopup="dialog" data-menu><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
     <div class="site-header__bar" id="main-nav">
       <div class="site-header__bar-inner container">
@@ -48,6 +48,16 @@
       </div>
     </div>
   </header>
+  <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title" data-mobile-menu>
+    <div class="mobile-menu__panel">
+      <header class="mobile-menu__heading">
+        <h2 class="mobile-menu__title" id="mobile-menu-title">Меню</h2>
+        <button class="icon-button mobile-menu__close" type="button" aria-label="Закрыть меню" data-menu-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="mobile-menu__navigation" data-menu-content></div>
+      <div class="mobile-menu__contact"><a href="tel:+79915883762">+7 (991) 588-37-62</a><button type="button" class="text-link" data-dialog="callback">Заказать звонок <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button></div>
+    </div>
+  </dialog>
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero__content">

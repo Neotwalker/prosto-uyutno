@@ -11,6 +11,7 @@ const messages = {
   dealers: ['Для бизнеса и дилеров', 'Индивидуальные решения для отелей, офисов и партнёров. В полной версии предусмотрен вход для дилеров и работа с проектами.']
 };
 let previousFocus = null;
+let mobileMenuController = null;
 if (modal) {
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-dialog]');
@@ -18,12 +19,17 @@ if (modal) {
     const [title, text] = messages[trigger.dataset.dialog];
     modal.querySelector('#dialog-title').textContent = title;
     modal.querySelector('[data-dialog-text]').textContent = text;
-    previousFocus = trigger;
+    if (mobileMenuController?.contains(trigger)) {
+      previousFocus = mobileMenuController.trigger;
+      mobileMenuController.close({ immediate: true, restoreFocus: false });
+    } else {
+      previousFocus = trigger;
+    }
     modal.showModal();
   });
   modal.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => modal.close()));
   modal.addEventListener('click', (event) => { if (event.target === modal) modal.close(); });
-  modal.addEventListener('close', () => previousFocus?.focus());
+  modal.addEventListener('close', () => previousFocus?.focus({ preventScroll: true }));
 }
 function initCarousel(root) {
   const slides = [...root.querySelectorAll('[data-slide]')];
@@ -49,20 +55,112 @@ function initCarousel(root) {
   });
 }
 document.querySelectorAll('[data-carousel]').forEach(initCarousel);
-const menu = document.querySelector('[data-menu]');
-const nav = document.querySelector('#main-nav');
-if (menu && nav) {
-  const setOpen = (open) => {
-    menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-    nav.classList.toggle('site-header__bar--open', open);
+function initMobileMenu() {
+  const trigger = document.querySelector('[data-menu]');
+  const drawer = document.querySelector('[data-mobile-menu]');
+  const desktopNav = document.querySelector('#main-nav');
+  const navContent = desktopNav?.querySelector('.site-header__bar-inner');
+  const mobileContent = drawer?.querySelector('[data-menu-content]');
+  const closeButton = drawer?.querySelector('[data-menu-close]');
+  if (!trigger || !drawer || !desktopNav || !navContent || !mobileContent || !closeButton) return null;
+
+  const media = matchMedia('(max-width: 1024px)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  let scrollPosition = 0;
+  let locked = false;
+  let closing = false;
+  let closeTimer = 0;
+  let restoreOnClose = true;
+
+  const setExpanded = (expanded) => {
+    trigger.setAttribute('aria-expanded', String(expanded));
+    trigger.setAttribute('aria-label', expanded ? 'Закрыть меню' : 'Открыть меню');
   };
-  menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
-  nav.addEventListener('click', (event) => { if (event.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setOpen(false); menu.focus(); }
+  const lockScroll = () => {
+    scrollPosition = window.scrollY;
+    root.style.setProperty('--mobile-menu-scroll', `${-scrollPosition}px`);
+    root.classList.add('mobile-menu-lock');
+    locked = true;
+  };
+  const unlockScroll = () => {
+    if (!locked) return;
+    root.classList.remove('mobile-menu-lock');
+    root.style.removeProperty('--mobile-menu-scroll');
+    window.scrollTo({ top: scrollPosition, behavior: 'instant' });
+    locked = false;
+  };
+  const finishClose = () => {
+    clearTimeout(closeTimer);
+    closing = false;
+    drawer.classList.remove('mobile-menu--closing');
+    if (drawer.open) drawer.close();
+    setExpanded(false);
+    unlockScroll();
+    if (restoreOnClose && media.matches) trigger.focus({ preventScroll: true });
+  };
+  const close = ({ immediate = false, restoreFocus = true } = {}) => {
+    if (!drawer.open && !locked) return;
+    restoreOnClose = restoreFocus;
+    if (immediate || reducedMotion.matches || !media.matches) {
+      finishClose();
+      return;
+    }
+    if (closing) return;
+    closing = true;
+    drawer.classList.add('mobile-menu--closing');
+    const duration = parseFloat(getComputedStyle(drawer).getPropertyValue('--menu-motion')) || 400;
+    closeTimer = window.setTimeout(finishClose, duration + 80);
+  };
+  const open = () => {
+    if (!media.matches || drawer.open) return;
+    restoreOnClose = true;
+    lockScroll();
+    drawer.showModal();
+    setExpanded(true);
+    closeButton.focus({ preventScroll: true });
+  };
+  const syncLayout = () => {
+    if (media.matches) {
+      mobileContent.append(navContent);
+    } else {
+      close({ immediate: true, restoreFocus: false });
+      desktopNav.append(navContent);
+    }
+  };
+
+  trigger.addEventListener('click', open);
+  closeButton.addEventListener('click', () => close());
+  drawer.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    close();
   });
+  drawer.addEventListener('click', (event) => {
+    if (event.target === drawer) {
+      const rect = drawer.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
+      return;
+    }
+    if (event.target.closest('a[href]')) close({ immediate: true, restoreFocus: false });
+  });
+  drawer.addEventListener('animationend', (event) => {
+    if (event.target === drawer && event.animationName === 'mobile-menu-out' && closing) finishClose();
+  });
+  drawer.addEventListener('close', () => {
+    if (drawer.open) return;
+    clearTimeout(closeTimer);
+    closing = false;
+    drawer.classList.remove('mobile-menu--closing');
+    setExpanded(false);
+    unlockScroll();
+  });
+  media.addEventListener('change', syncLayout);
+  syncLayout();
+
+  return { trigger, close, contains: (element) => drawer.contains(element) };
 }
+
+mobileMenuController = initMobileMenu();
 
 function initCollectionCard(card) {
   const toggle = card.querySelector('[data-collection-toggle]');
