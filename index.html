@@ -82,9 +82,39 @@
     <section class="collections container" id="collections" aria-labelledby="collections-title">
       <div class="collections__heading"><div><p class="eyebrow"><span class="eyebrow__line"></span> Пространство без лишнего</p><h2 id="collections-title">Решения для интерьера</h2></div><p>Мебель, которая легко становится частью вашего пространства.</p></div>
       <div class="collections__grid">
-        <article class="collection-card"><div class="collection-card__image"><img src="assets/images/kitchen.webp" width="1010" height="387" alt="Кухня с фасадами под дерево" loading="lazy"></div><button class="collection-card__link" type="button" data-dialog="catalog"><span>Кухни</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button></article>
-        <article class="collection-card"><div class="collection-card__image"><img src="assets/images/wardrobe.webp" alt="Встроенный шкаф с матовыми фасадами" loading="lazy"></div><button class="collection-card__link" type="button" data-dialog="catalog"><span>Системы хранения</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button></article>
-        <article class="collection-card"><div class="collection-card__image"><img src="assets/images/tv-unit.webp" alt="Мебельная композиция гостиной" loading="lazy"></div><button class="collection-card__link" type="button" data-dialog="catalog"><span>Гостиные</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button></article>
+        <article class="collection-card" data-collection>
+          <div class="collection-card__image" data-collection-image>
+            <img src="assets/images/kitchen.webp" width="1010" height="387" alt="Кухня с фасадами под дерево" loading="lazy">
+            <div class="collection-card__panel" id="collection-kitchen" data-collection-panel>
+              <span class="collection-card__number">01 / Решения для интерьера</span>
+              <p class="collection-card__headline">Продуманное пространство для жизни</p>
+              <p class="collection-card__description">Готовые кухонные решения и мебель по вашим размерам. Выбор цвета фасадов, модулей и фурнитуры.</p>
+            </div>
+          </div>
+          <h3 class="collection-card__title"><button class="collection-card__link" type="button" data-collection-toggle aria-expanded="true" aria-controls="collection-kitchen"><span>Кухни</span><span class="collection-card__toggle" aria-hidden="true"></span></button></h3>
+        </article>
+        <article class="collection-card" data-collection>
+          <div class="collection-card__image" data-collection-image>
+            <img src="assets/images/wardrobe.webp" alt="Встроенный шкаф с матовыми фасадами" loading="lazy">
+            <div class="collection-card__panel" id="collection-storage" data-collection-panel>
+              <span class="collection-card__number">02 / Решения для интерьера</span>
+              <p class="collection-card__headline">Порядок в каждой детали</p>
+              <p class="collection-card__description">Шкафы, гардеробные и прихожие, которые можно адаптировать под размеры и задачи вашего пространства.</p>
+            </div>
+          </div>
+          <h3 class="collection-card__title"><button class="collection-card__link" type="button" data-collection-toggle aria-expanded="true" aria-controls="collection-storage"><span>Системы хранения</span><span class="collection-card__toggle" aria-hidden="true"></span></button></h3>
+        </article>
+        <article class="collection-card" data-collection>
+          <div class="collection-card__image" data-collection-image>
+            <img src="assets/images/tv-unit.webp" alt="Мебельная композиция гостиной" loading="lazy">
+            <div class="collection-card__panel" id="collection-living" data-collection-panel>
+              <span class="collection-card__number">03 / Решения для интерьера</span>
+              <p class="collection-card__headline">Гармония повседневной жизни</p>
+              <p class="collection-card__description">Тумбы, стеллажи и мебельные композиции в единой стилистике. Готовые варианты и индивидуальное проектирование.</p>
+            </div>
+          </div>
+          <h3 class="collection-card__title"><button class="collection-card__link" type="button" data-collection-toggle aria-expanded="true" aria-controls="collection-living"><span>Гостиные</span><span class="collection-card__toggle" aria-hidden="true"></span></button></h3>
+        </article>
       </div>
     </section>
   </main>

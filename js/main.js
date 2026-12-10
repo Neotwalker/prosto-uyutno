@@ -8,8 +8,7 @@ const messages = {
   favorites: ['Избранное', 'В полной версии здесь будут сохранённые модели и коллекции.'],
   account: ['Личный кабинет', 'Предусмотрены отдельные сценарии для покупателей и дилеров. Авторизация пока не подключена.'],
   cart: ['Корзина', 'Корзина в демонстрационной версии не принимает заказы.'],
-  dealers: ['Для бизнеса и дилеров', 'Индивидуальные решения для отелей, офисов и партнёров. В полной версии предусмотрен вход для дилеров и работа с проектами.'],
-  catalog: ['Каталог мебели', 'Это демонстрация категорий по ТЗ. Товарная база фабрики формируется; карточки, цены и покупки будут добавлены после получения данных.']
+  dealers: ['Для бизнеса и дилеров', 'Индивидуальные решения для отелей, офисов и партнёров. В полной версии предусмотрен вход для дилеров и работа с проектами.']
 };
 let previousFocus = null;
 if (modal) {
@@ -64,3 +63,36 @@ if (menu && nav) {
     if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setOpen(false); menu.focus(); }
   });
 }
+
+function initCollectionCard(card) {
+  const toggle = card.querySelector('[data-collection-toggle]');
+  const panel = card.querySelector('[data-collection-panel]');
+  const image = card.querySelector('[data-collection-image]');
+  if (!toggle || !panel || !image) return;
+
+  const setOpen = (open) => {
+    card.classList.toggle('collection-card--open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.setAttribute('aria-hidden', String(!open));
+  };
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  card.classList.add('collection-card--enhanced');
+  setOpen(false);
+
+  card.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') setOpen(true);
+  });
+  card.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') setOpen(false);
+  });
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+  image.addEventListener('click', () => setOpen(!isOpen()));
+  card.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      event.stopPropagation();
+      setOpen(false);
+    }
+  });
+}
+
+document.querySelectorAll('[data-collection]').forEach(initCollectionCard);
