@@ -15,15 +15,52 @@ const messages = {
 let previousFocus = null;
 let mobileMenuController = null;
 if (modal) {
+  const form = modal.querySelector('[data-request-form]');
+  const result = modal.querySelector('[data-request-result]');
+  const info = modal.querySelector('[data-dialog-info]');
+  const phone = form.elements.phone;
+  const name = form.elements.name;
+  const titleNode = modal.querySelector('#dialog-title');
+  const textNode = modal.querySelector('[data-dialog-text]');
+  const requestTypes = new Set(['callback', 'ready', 'dealers']);
+  const validatePhone = () => {
+    const value = phone.value.trim();
+    const digits = value.replace(/\D/g, '');
+    phone.setCustomValidity(!value || (/^\+?[\d\s().-]+$/.test(value) && digits.length >= 10 && digits.length <= 15) ? '' : 'Укажите корректный номер телефона.');
+  };
+  const validateName = () => name.setCustomValidity(name.value && !name.value.trim() ? 'Укажите ваше имя.' : '');
+  phone.addEventListener('input', validatePhone);
+  name.addEventListener('input', validateName);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    validatePhone();
+    validateName();
+    if (!form.reportValidity()) return;
+    // Demo only: never transmit, persist or log personal data.
+    form.reset();
+    form.hidden = true;
+    result.hidden = false;
+    result.focus({ preventScroll: true });
+  });
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-dialog]');
-    if (!trigger || !messages[trigger.dataset.dialog]) return;
-    const [title, text] = messages[trigger.dataset.dialog];
+    if (!trigger || !messages[trigger.dataset.dialog] || modal.open) return;
+    const type = trigger.dataset.dialog;
+    const [title, text] = messages[type];
     const collection = trigger.dataset.readyTitle;
-    modal.querySelector('#dialog-title').textContent = collection ? `Комплект: ${collection}` : title;
-    modal.querySelector('[data-dialog-text]').textContent = collection
-      ? 'Каталог формируется. Состав комплекта, размеры, цвет, фурнитуру и стоимость можно уточнить у фабрики: +7 (991) 588-37-62. Онлайн-заказы пока не подключены.'
-      : text;
+    const isRequest = requestTypes.has(type);
+    const isCallback = type === 'callback' && /звонок/i.test(trigger.textContent);
+    form.reset();
+    phone.setCustomValidity('');
+    name.setCustomValidity('');
+    result.hidden = true;
+    form.hidden = !isRequest;
+    info.hidden = isRequest;
+    modal.classList.toggle('dialog--request', isRequest);
+    const requestTitle = type === 'ready' ? (collection ? `Комплект: ${collection}` : 'Узнать стоимость') : type === 'dealers' ? 'Обсудить сотрудничество' : isCallback ? 'Заказать звонок' : 'Обсудить ваш проект';
+    titleNode.textContent = isRequest ? requestTitle : title;
+    textNode.textContent = isRequest ? (type === 'ready' ? 'Оставьте контакты и пожелания по комплектации мебели.' : type === 'dealers' ? 'Расскажите о вашей компании и интересующем формате сотрудничества.' : 'Оставьте ваши контакты для обсуждения деталей.') : text;
+    form.querySelector('[data-request-submit]').textContent = isCallback ? 'Заказать звонок' : 'Оставить заявку';
     if (mobileMenuController?.contains(trigger)) {
       previousFocus = mobileMenuController.trigger;
       mobileMenuController.close({ immediate: true, restoreFocus: false });
@@ -31,10 +68,18 @@ if (modal) {
       previousFocus = trigger;
     }
     modal.showModal();
+    // Keep mobile keyboards closed until the user chooses a field.
+    modal.querySelector('.dialog__close').focus({ preventScroll: true });
   });
   modal.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => modal.close()));
   modal.addEventListener('click', (event) => { if (event.target === modal) modal.close(); });
-  modal.addEventListener('close', () => previousFocus?.focus({ preventScroll: true }));
+  modal.addEventListener('close', () => {
+    if (modal.open) return;
+    form.reset();
+    phone.setCustomValidity('');
+    name.setCustomValidity('');
+    previousFocus?.focus({ preventScroll: true });
+  });
 }
 function initCarousel(root) {
   const slides = [...root.querySelectorAll('[data-slide]')];

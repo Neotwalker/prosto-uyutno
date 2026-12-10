@@ -457,7 +457,6 @@ h1, h2, p, figure { margin: 0; }
 .ready-card__number { color: var(--accent-strong); font-size: 12px; font-variant-numeric: tabular-nums; }
 .ready-card__title { margin: 0; font: 500 clamp(23px, 2.2vw, 32px)/1.15 var(--font-display); }
 .ready-card__description { margin-top: 6px; color: var(--text-muted); font-size: 14px; line-height: 1.55; }
-.ready-carousel__note { margin-top: 9px; color: var(--text-muted); font-size: 12px; }
 .ready-benefits { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(32px, 6vw, 96px); padding-top: 52px; }
 .ready-benefits__title { font-size: 12px; letter-spacing: .12em; font-weight: 600; text-transform: uppercase; color: var(--accent-strong); margin: 0 0 18px; }
 .ready-benefits__statement { font: 500 clamp(32px, 3.2vw, 48px)/1.1 var(--font-display); letter-spacing: -.025em; }
@@ -491,6 +490,27 @@ h1, h2, p, figure { margin: 0; }
 .dialog__title { margin-top: 20px; font: 400 36px/1.15 var(--font-display); }
 .dialog__text { margin-top: 20px; line-height: 1.65; }
 .dialog__note { font-size: 12px; color: var(--text-muted); margin: 20px 0; }
+/* Shared request form within the native dialog. */
+html { scrollbar-gutter: stable; }
+html:has(.dialog[open]) { overflow: hidden; }
+.dialog { overscroll-behavior: contain; max-height: calc(100dvh - 32px); }
+.dialog--request .dialog__title { font-weight: 500; }
+.dialog--request .dialog__text { font-size: 14px; color: var(--text-muted); margin-top: 12px; }
+.request-form { display: grid; gap: 16px; margin-top: 24px; }
+.request-form[hidden], .request-form__result[hidden], [data-dialog-info][hidden] { display: none; }
+.request-form__field { display: grid; gap: 7px; min-width: 0; }
+.request-form__label { font-size: 13px; font-weight: 600; }
+.request-form__label > span { color: var(--accent-strong); }
+.request-form__label .request-form__optional { color: var(--text-muted); font-weight: 400; }
+.request-form__input { display: block; width: 100%; min-width: 0; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); color: var(--text); font: 16px/1.45 var(--font-body); transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.request-form__input::placeholder { color: var(--text-muted); opacity: .8; }
+.request-form__input:focus { outline: none; border-color: var(--accent-strong); box-shadow: 0 0 0 1px var(--accent-strong); }
+.request-form__input--textarea { resize: vertical; min-height: 84px; max-height: 220px; }
+.request-form__note { font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+.request-form__submit { width: 100%; }
+.request-form__result { display: grid; gap: 16px; margin-top: 24px; color: var(--text-muted); }
+.request-form__result-title { font: 500 28px/1.15 var(--font-display); color: var(--text); }
+@media (max-width: 479px) { .dialog--request .dialog__inner { padding: 36px 20px 24px; } .dialog--request .dialog__title { font-size: 32px; } .request-form { gap: 12px; margin-top: 18px; } }
 .dialog[open] { animation: dialog-in var(--normal) var(--ease) both; }
 .dialog[open]::backdrop { animation: backdrop-in var(--normal) var(--ease) both; }
 @keyframes backdrop-in { from { background-color: transparent; } to { background-color: rgb(26 25 23 / .58); } }
