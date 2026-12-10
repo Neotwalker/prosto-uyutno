@@ -215,8 +215,7 @@ h1, h2, p, figure { margin: 0; }
 .client-card__list { list-style: none; padding: 0; margin: 22px 0 28px; width: 100%; }
 .client-card__list--private { display: flex; flex-wrap: wrap; gap: 8px; }
 .client-card__list--private li { border: 1px solid var(--line); padding: 8px 12px; font-size: 13px; color: var(--text-muted); }
-.client-card__list--business { border-top: 1px solid var(--line); }
-.client-card__list--business li { display: grid; gap: 3px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.client-card__list--business li { display: grid; gap: 3px; padding: 11px 0; border-top: 1px solid var(--line); }
 .client-card__list--business strong { font-size: 14px; font-weight: 600; }
 .client-card__list--business span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 .client-card__action.text-link { margin-top: auto; width: 100%; justify-content: space-between; min-height: 50px; border-top: 1px solid var(--line); font-size: 15px; transition: color var(--fast) var(--ease), border-color var(--normal) var(--ease); }
