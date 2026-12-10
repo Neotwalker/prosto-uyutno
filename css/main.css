@@ -514,7 +514,15 @@ h1, h2, p, figure { margin: 0; }
 .planner-preview__tag { font-size: 11px; color: var(--text-muted); letter-spacing: .06em; white-space: nowrap; }
 .planner-preview__drawing { position: relative; display: grid; place-items: center; background: #f5f2ed; overflow: hidden; }
 .planner-preview__scheme { display: block; width: 100%; max-height: 330px; height: auto; }
-.planner-preview__scheme [hidden] { display: none; }
+/* Smooth crossfade of furniture types, filling and width. */
+.planner-preview { scroll-margin-top: 88px; }
+.planner-preview__scheme [data-planner-width-group] { transition: transform var(--fast) var(--ease); }
+.planner-preview__scheme [data-planner-kitchen], .planner-preview__scheme [data-planner-storage], .planner-preview__filling { transition: opacity var(--normal) var(--ease); }
+.planner-preview__scheme [data-planner-storage], .planner-preview--storage [data-planner-kitchen], .planner-preview__filling { opacity: 0; }
+.planner-preview--storage [data-planner-storage],
+.planner-preview--fill-shelves .planner-preview__filling--shelves,
+.planner-preview--fill-drawers .planner-preview__filling--drawers,
+.planner-preview--fill-mixed .planner-preview__filling--mixed { opacity: 1; }
 .planner-preview__facade { fill: var(--planner-facade); transition: fill var(--normal) var(--ease); }
 .planner-preview__handles { opacity: var(--planner-handle-opacity); transition: opacity var(--normal) var(--ease); }
 .planner-preview__dimension { position: absolute; bottom: 3%; left: 50%; transform: translateX(-50%); background: var(--warm); padding: 0 8px; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -526,7 +534,8 @@ h1, h2, p, figure { margin: 0; }
 .planner-preview__select:is(:hover, :focus-visible) { border-color: var(--accent-strong); }
 .planner-preview__select:focus-visible, .planner-preview__range:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
 .planner-preview__range { width: 100%; height: 44px; margin: 0; accent-color: var(--accent-strong); cursor: pointer; }
-.planner-preview__swatches { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.planner-preview__finishes > legend { margin-bottom: 10px; }
+.planner-preview__swatches { display: flex; flex-wrap: wrap; gap: 12px; padding: 5px 5px 2px; }
 .planner-preview__swatch { display: grid; justify-items: center; gap: 4px; cursor: pointer; position: relative; }
 .planner-preview__swatch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .planner-preview__sample { width: 35px; height: 35px; border: 1px solid var(--line); outline: 1px solid transparent; outline-offset: 3px; transition: outline-color var(--fast) var(--ease), transform var(--fast) var(--ease); }

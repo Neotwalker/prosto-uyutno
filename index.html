@@ -42,7 +42,7 @@
           <a class="site-nav__link" href="contacts.html">Контакты</a>
         </nav>
         <div class="site-header__actions">
-          <button class="site-header__planner" type="button" data-dialog="planner"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Собрать проект</span></button>
+          <a class="site-header__planner" href="#planner-configurator"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Собрать проект</span></a>
           <button type="button" class="icon-button site-header__assistant tooltip-trigger" aria-label="ИИ-помощник" data-tooltip="ИИ-помощник" data-dialog="assistant"><svg class="icon" aria-hidden="true"><use href="#i-assistant"/></svg></button>
           <button type="button" class="icon-button tooltip-trigger" aria-label="Избранное" data-tooltip="Избранное" data-dialog="favorites"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           <button type="button" class="icon-button tooltip-trigger" aria-label="Личный кабинет" data-tooltip="Личный кабинет" data-dialog="account"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></button>
@@ -70,7 +70,7 @@
         <p class="hero__description">Создаём корпусную мебель вне времени: чистые линии, природные фактуры и комфорт, продуманный до деталей.</p>
         <div class="hero__actions">
           <a class="button button--primary" href="#ready-solutions">Смотреть коллекции <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <button class="text-link" type="button" data-dialog="planner">Собрать свой проект <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
+          <a class="text-link" href="#planner-configurator">Собрать свой проект <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
         </div>
         <span class="hero__mark">Все гениальное просто&amp;уютно!</span>
       </div>
@@ -90,7 +90,7 @@
     </section>
     <section class="audience container" aria-label="Направления работы">
       <a class="audience__item" href="#ready-solutions"><span class="audience__number">01</span><span><strong>Готовые решения</strong><small>Коллекции для вашего дома</small></span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
-      <button class="audience__item" type="button" data-dialog="planner"><span class="audience__number">02</span><span><strong>Мебель на заказ</strong><small>По вашим размерам и материалам</small></span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
+      <a class="audience__item" href="#planner-configurator"><span class="audience__number">02</span><span><strong>Мебель на заказ</strong><small>По вашим размерам и материалам</small></span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
       <button class="audience__item" type="button" data-dialog="dealers"><span class="audience__number">03</span><span><strong>Для бизнеса</strong><small>Отели, офисы и дилеры</small></span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
     </section>
     <section class="collections container" id="collections" aria-labelledby="collections-title">
@@ -275,7 +275,7 @@
             <p class="ready-benefits__description">Мы создали прозрачный процесс без лишних согласований: выберите коллекцию, определите состав комплекта, размеры, цвет и фурнитуру, затем уточните стоимость и сроки заказа.</p>
             <div class="ready-benefits__actions">
               <button type="button" class="button button--primary ready-benefits__action" data-dialog="ready">Уточнить стоимость <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              <button type="button" class="text-link" data-dialog="planner">Собрать свой комплект <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
+              <a class="text-link" href="#planner-configurator">Собрать свой комплект <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
             </div>
           </div>
           <ol class="ready-benefits__list">
@@ -304,9 +304,9 @@
               <li><span>02</span><div><h3>Настройте параметры</h3><p>Размеры, фасады, наполнение и фурнитура.</p></div></li>
               <li><span>03</span><div><h3>Уточните стоимость</h3><p>Согласуйте комплектацию с фабрикой.</p></div></li>
             </ol>
-            <button type="button" class="button button--primary online-planner__open" data-dialog="planner">Открыть ИИ-проектировщик <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <a class="button button--primary online-planner__open" href="#planner-configurator">Открыть ИИ-проектировщик <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
-          <div class="planner-preview" data-planner-preview data-reveal>
+          <div class="planner-preview planner-preview--fill-mixed" id="planner-configurator" tabindex="-1" data-planner-preview data-reveal>
             <div class="planner-preview__bar"><span class="planner-preview__name"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> Ваш проект</span><span class="planner-preview__tag">Эскиз / 01</span></div>
             <div class="planner-preview__drawing">
               <svg class="planner-preview__scheme" viewBox="0 0 500 268" role="img" aria-labelledby="planner-scheme-title" xmlns="http://www.w3.org/2000/svg">
@@ -314,7 +314,7 @@
                 <defs><pattern id="planner-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ded8d0" stroke-width=".6"/></pattern></defs>
                 <rect width="500" height="268" fill="url(#planner-grid)"/>
                 <g data-planner-width-group transform="translate(250 0) scale(.85 1) translate(-250 0)" stroke="#726b62" stroke-width="1.15" stroke-linejoin="round">
-                  <g data-planner-kitchen>
+                  <g data-planner-kitchen aria-hidden="false">
                     <path d="M78 42 100 30H438L416 42Z" fill="#d5c9b9"/><path d="M416 42 438 30V114L416 126Z" fill="#b2a292"/>
                     <rect x="78" y="42" width="338" height="84" class="planner-preview__facade"/>
                     <path d="M162.5 42V126M247 42V126M331.5 42V126" fill="none"/>
@@ -322,15 +322,21 @@
                     <path d="M78 170 100 158H438L416 170Z" fill="#d8d1c6"/><path d="M416 170 438 158V221L416 233Z" fill="#b2a292"/>
                     <rect x="78" y="174" width="338" height="59" class="planner-preview__facade"/>
                     <rect x="74" y="167" width="346" height="7" fill="#e3ded5"/>
-                    <path d="M162.5 174V233M247 174V233M331.5 174V233M163 194H247M163 214H247" fill="none"/>
+                    <path d="M162.5 174V233M247 174V233M331.5 174V233" fill="none"/>
                     <path d="M84 233H410V239H84Z" fill="#8a8175"/>
-                    <g class="planner-preview__handles" fill="none" stroke-width="2"><path d="M100 185H139M188 184H222M188 204H222M188 224H222M270 185H309M355 185H393"/></g>
+                    <g class="planner-preview__handles" fill="none" stroke-width="2"><path d="M100 185H139M270 185H309M355 185H393"/></g>
+                    <g class="planner-preview__filling planner-preview__filling--shelves"><rect x="162.5" y="174" width="84.5" height="59" fill="#cfc5b7"/><path d="M162.5 193.667H247" fill="none"/><path d="M162.5 213.333H247" fill="none"/></g>
+                    <g class="planner-preview__filling planner-preview__filling--drawers"><rect x="162.5" y="174" width="84.5" height="59" class="planner-preview__facade"/><path d="M162.5 193.667H247" fill="none"/><path d="M162.5 213.333H247" fill="none"/><g class="planner-preview__handles"><path d="M186.16 183.833H223.34" fill="none" stroke-width="2"/><path d="M186.16 203.5H223.34" fill="none" stroke-width="2"/><path d="M186.16 223.167H223.34" fill="none" stroke-width="2"/></g></g>
+                    <g class="planner-preview__filling planner-preview__filling--mixed"><rect x="162.5" y="174" width="84.5" height="59" fill="#cfc5b7"/><path d="M162.5 188.75H247" fill="none"/><rect x="162.5" y="203.5" width="84.5" height="29.5" class="planner-preview__facade"/><g class="planner-preview__handles"><path d="M186.16 218.25H223.34" fill="none" stroke-width="2"/></g></g>
                   </g>
-                  <g data-planner-storage hidden>
+                  <g data-planner-storage aria-hidden="true">
                     <path d="M78 42 100 30H438L416 42Z" fill="#d5c9b9"/><path d="M416 42 438 30V221L416 233Z" fill="#b2a292"/>
                     <rect x="78" y="42" width="338" height="191" class="planner-preview__facade"/>
                     <path d="M162.5 42V233M247 42V233M331.5 42V233M78 84H416" fill="none"/>
-                    <g class="planner-preview__handles" fill="none" stroke-width="2"><path d="M147 128V154M177 128V154M316 128V154M346 128V154"/></g>
+                    <g class="planner-preview__handles" fill="none" stroke-width="2"><path d="M147 128V154M316 128V154M346 128V154"/></g>
+                    <g class="planner-preview__filling planner-preview__filling--shelves"><rect x="162.5" y="84" width="84.5" height="149" fill="#cfc5b7"/><path d="M162.5 133.667H247" fill="none"/><path d="M162.5 183.333H247" fill="none"/></g>
+                    <g class="planner-preview__filling planner-preview__filling--drawers"><rect x="162.5" y="84" width="84.5" height="149" class="planner-preview__facade"/><path d="M162.5 133.667H247" fill="none"/><path d="M162.5 183.333H247" fill="none"/><g class="planner-preview__handles"><path d="M186.16 108.833H223.34" fill="none" stroke-width="2"/><path d="M186.16 158.5H223.34" fill="none" stroke-width="2"/><path d="M186.16 208.167H223.34" fill="none" stroke-width="2"/></g></g>
+                    <g class="planner-preview__filling planner-preview__filling--mixed"><rect x="162.5" y="84" width="84.5" height="149" fill="#cfc5b7"/><path d="M162.5 121.25H247" fill="none"/><rect x="162.5" y="158.5" width="84.5" height="74.5" class="planner-preview__facade"/><g class="planner-preview__handles"><path d="M186.16 195.75H223.34" fill="none" stroke-width="2"/></g></g>
                     <path d="M84 233H410V239H84Z" fill="#8a8175"/>
                   </g>
                   <path d="M78 246V258M416 246V258M78 252H416M78 252L84 249M78 252L84 255M416 252L410 249M416 252L410 255" fill="none" stroke="#a09182" stroke-width=".9"/>
@@ -346,7 +352,9 @@
                 <label class="planner-preview__swatch" title="Древесный"><input type="radio" name="planner-finish" value="wood"><span class="planner-preview__sample planner-preview__sample--wood" aria-hidden="true"></span><span class="planner-preview__swatch-name">Древесный</span></label>
                 <label class="planner-preview__swatch" title="Графит"><input type="radio" name="planner-finish" value="graphite"><span class="planner-preview__sample planner-preview__sample--graphite" aria-hidden="true"></span><span class="planner-preview__swatch-name">Графит</span></label>
               </div></fieldset>
-              <label class="planner-preview__field"><span class="planner-preview__label">Фурнитура</span><select class="planner-preview__select" data-planner-hardware><option value="handles">С ручками</option><option value="plain">Без видимых ручек</option></select></label>
+              <label class="planner-preview__field"><span class="planner-preview__label">Производитель фурнитуры</span><select class="planner-preview__select" data-planner-brand><option value="boyard">Boyard</option><option value="blum">Blum</option></select></label>
+              <label class="planner-preview__field"><span class="planner-preview__label">Внутреннее наполнение</span><select class="planner-preview__select" data-planner-filling><option value="mixed">Полки и ящики</option><option value="shelves">Полки</option><option value="drawers">Ящики</option></select></label>
+              <label class="planner-preview__field"><span class="planner-preview__label">Ручки фасадов</span><select class="planner-preview__select" data-planner-hardware><option value="handles">С ручками</option><option value="plain">Без видимых ручек</option></select></label>
             </div>
             <div class="planner-preview__bottom"><button type="button" class="text-link planner-preview__request" data-dialog="callback" data-planner-request>Обсудить расчёт <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button></div>
           </div>

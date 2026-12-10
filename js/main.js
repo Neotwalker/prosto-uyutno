@@ -61,7 +61,6 @@ const messages = {
   assistant: ['ИИ-помощник', 'В полной версии сайта помощник сможет ответить на вопросы о мебели, материалах, комплектации и заказах. Сейчас это демонстрация интерфейса — ИИ-сервис ещё не подключён.'],
   ready: ['Стоимость готового решения', 'Каталог и цены формируются. Для уточнения состава комплекта и стоимости свяжитесь с фабрикой: +7 (991) 588-37-62.'],
   callback: ['Обсудить ваш проект', 'В будущем здесь будет форма обратного звонка. Контакт фабрики: +7 (991) 588-37-62.'],
-  planner: ['Собрать свой проект', 'Планируется интеграция с BPlanner: выбор модулей, размеров, цвета фасадов и фурнитуры. На этапе концепции расчёт и передача заказов не подключены.'],
   favorites: ['Избранное', 'В полной версии здесь будут сохранённые модели и коллекции.'],
   account: ['Личный кабинет', 'Предусмотрены отдельные сценарии для покупателей и дилеров. Авторизация пока не подключена.'],
   cart: ['Корзина', 'Корзина в демонстрационной версии не принимает заказы.'],
@@ -593,13 +592,15 @@ function initPlannerPreview(root) {
   const type = root.querySelector('[data-planner-type]');
   const width = root.querySelector('[data-planner-width]');
   const hardware = root.querySelector('[data-planner-hardware]');
+  const brand = root.querySelector('[data-planner-brand]');
+  const filling = root.querySelector('[data-planner-filling]');
   const widthValue = root.querySelector('[data-planner-width-value]');
   const dimension = root.querySelector('[data-planner-dimension]');
   const widthGroup = root.querySelector('[data-planner-width-group]');
   const kitchen = root.querySelector('[data-planner-kitchen]');
   const storage = root.querySelector('[data-planner-storage]');
   const request = root.querySelector('[data-planner-request]');
-  if (!type || !width || !hardware || !widthValue || !dimension || !widthGroup || !kitchen || !storage || !request) return;
+  if (!type || !width || !hardware || !brand || !filling || !widthValue || !dimension || !widthGroup || !kitchen || !storage || !request) return;
   const finishNames = { light: 'Светлый', wood: 'Древесный', graphite: 'Графит' };
   const update = () => {
     const finish = root.querySelector('input[name="planner-finish"]:checked')?.value || 'light';
@@ -608,13 +609,15 @@ function initPlannerPreview(root) {
     widthValue.textContent = display;
     dimension.textContent = display;
     width.setAttribute('aria-valuetext', display);
-    widthGroup.setAttribute('transform', `translate(250 0) scale(${.7 + (size - 1800) / 1800 * .3} 1) translate(-250 0)`);
-    kitchen.toggleAttribute('hidden', type.value !== 'kitchen');
-    storage.toggleAttribute('hidden', type.value !== 'storage');
+    widthGroup.style.transform = `translate(250px, 0) scaleX(${.7 + (size - 1800) / 1800 * .3}) translate(-250px, 0)`;
+    root.classList.toggle('planner-preview--storage', type.value === 'storage');
+    kitchen.setAttribute('aria-hidden', String(type.value !== 'kitchen'));
+    storage.setAttribute('aria-hidden', String(type.value !== 'storage'));
+    ['mixed', 'shelves', 'drawers'].forEach(mode => root.classList.toggle(`planner-preview--fill-${mode}`, filling.value === mode));
     root.classList.toggle('planner-preview--wood', finish === 'wood');
     root.classList.toggle('planner-preview--graphite', finish === 'graphite');
     root.classList.toggle('planner-preview--plain', hardware.value === 'plain');
-    request.dataset.plannerSummary = `Предварительная конфигурация:\nТип: ${type.selectedOptions[0].textContent}\nШирина: ${display}\nОттенок фасада: ${finishNames[finish]}\nФурнитура: ${hardware.selectedOptions[0].textContent}`;
+    request.dataset.plannerSummary = `Предварительная конфигурация:\nТип: ${type.selectedOptions[0].textContent}\nШирина: ${display}\nОттенок фасада: ${finishNames[finish]}\nФурнитура: ${brand.selectedOptions[0].textContent}\nНаполнение: ${filling.selectedOptions[0].textContent}\nРучки фасадов: ${hardware.selectedOptions[0].textContent}`;
   };
   root.addEventListener('input', update);
   root.addEventListener('change', update);
