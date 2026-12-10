@@ -349,6 +349,56 @@ h1, h2, p, figure { margin: 0; }
   .brand-style__figure--detail .brand-style__image { aspect-ratio: 4 / 5; object-position: center 55%; }
 }
 
+/* Ready solutions — native scroll-snap carousel and collection benefits. */
+.ready-solutions { padding-block: 80px 88px; margin-bottom: 80px; background: var(--warm); }
+.ready-carousel { --ready-gap: 22px; min-width: 0; }
+.ready-carousel__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.ready-carousel__label { color: var(--text-muted); font-size: 13px; }
+.ready-carousel__controls { display: flex; align-items: center; gap: 0; }
+.ready-carousel__controls[hidden] { display: none; }
+.ready-carousel__counter { margin-right: 18px; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ready-carousel__arrow { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line); padding: 0; background: var(--surface); transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), opacity var(--fast) var(--ease); }
+.ready-carousel__arrow + .ready-carousel__arrow { border-left: 0; }
+.ready-carousel__arrow:enabled:is(:hover, :focus-visible) { background: var(--text); color: var(--surface); border-color: var(--text); }
+.ready-carousel__arrow .icon { transition: transform var(--normal) var(--ease); }
+.ready-carousel__arrow[data-ready-prev]:enabled:is(:hover, :focus-visible) .icon { transform: translateX(-3px); }
+.ready-carousel__arrow[data-ready-next]:enabled:is(:hover, :focus-visible) .icon { transform: translateX(3px); }
+.ready-carousel__arrow:disabled { opacity: .4; cursor: default; }
+.ready-carousel__track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--ready-gap) * 2) / 3); gap: var(--ready-gap); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding-bottom: 12px; }
+.ready-carousel__track:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 4px; }
+.ready-card { min-width: 0; scroll-snap-align: start; }
+.ready-card__visual { overflow: hidden; background: var(--muted); aspect-ratio: 4 / 5; }
+.ready-card__visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.ready-card__body { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.ready-card__number { color: var(--accent-strong); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ready-card__title { margin: 0; font: 500 clamp(23px, 2.2vw, 32px)/1.15 var(--font-display); }
+.ready-card__description { margin-top: 6px; color: var(--text-muted); font-size: 14px; line-height: 1.55; }
+.ready-carousel__note { margin-top: 9px; color: var(--text-muted); font-size: 12px; }
+.ready-benefits { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(32px, 6vw, 96px); padding-top: 52px; }
+.ready-benefits__title { font-size: 12px; letter-spacing: .12em; font-weight: 600; text-transform: uppercase; color: var(--accent-strong); margin: 0 0 18px; }
+.ready-benefits__statement { font: 500 clamp(32px, 3.2vw, 48px)/1.1 var(--font-display); letter-spacing: -.025em; }
+.ready-benefits__statement em { color: var(--accent-strong); font-weight: inherit; }
+.ready-benefits__description { margin-top: 18px; color: var(--text-muted); font-size: 15px; line-height: 1.65; }
+.ready-benefits__action { margin-top: 26px; }
+.ready-benefits__list { list-style: none; margin: 0; padding: 0; }
+.ready-benefits__item { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; border-top: 1px solid var(--line); padding-block: 15px; }
+.ready-benefits__number { color: var(--accent-strong); font-size: 12px; padding-top: 3px; }
+.ready-benefits__name { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+.ready-benefits__item p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+@media (max-width: 991px) {
+  .ready-carousel__track { grid-auto-columns: calc((100% - var(--ready-gap)) / 2); }
+  .ready-benefits { gap: 32px; }
+}
+@media (max-width: 767px) {
+  .ready-solutions { padding-block: 52px 56px; margin-bottom: 56px; }
+  .ready-carousel { --ready-gap: 16px; }
+  .ready-carousel__track { grid-auto-columns: 100%; }
+  .ready-carousel__toolbar { margin-bottom: 12px; }
+  .ready-carousel__counter { margin-right: 10px; }
+  .ready-carousel__arrow { width: 44px; height: 44px; }
+  .ready-benefits { grid-template-columns: minmax(0, 1fr); padding-top: 36px; gap: 28px; }
+}
+
 .site-footer { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-block: 22px; font-size: 12px; color: var(--text-muted); }
 .dialog { width: min(520px,calc(100% - 32px)); max-height: calc(100% - 40px); padding: 0; color: var(--text); background: var(--warm); border: 1px solid var(--line); }
 .dialog::backdrop { background: rgb(26 25 23 / .58); }

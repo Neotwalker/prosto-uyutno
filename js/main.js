@@ -1,5 +1,6 @@
 const modal = document.querySelector('[data-modal]');
 const messages = {
+  ready: ['Стоимость готового решения', 'Каталог и цены формируются. Для уточнения состава комплекта и стоимости свяжитесь с фабрикой: +7 (991) 588-37-62.'],
   callback: ['Обсудить ваш проект', 'В будущем здесь будет форма обратного звонка. Контакт фабрики: +7 (991) 588-37-62.'],
   about: ['Мебельная фабрика', 'PROSTO&UYUTNO — российский производитель корпусной мебели для дома и бизнеса. Раздел о производстве предусмотрен в полной версии сайта.'],
   projects: ['Наши проекты', 'Интерьеры частных домов, апартаментов, отелей и офисов. В полной версии предусмотрена отдельная галерея проектов.'],
@@ -211,3 +212,57 @@ function initReveals() {
 }
 
 initReveals();
+
+/* Ready solutions: native touch scrolling, keyboard and arrow controls. */
+function initReadyCarousel(root) {
+  const track = root.querySelector('[data-ready-track]');
+  const cards = [...root.querySelectorAll('[data-ready-card]')];
+  const controls = root.querySelector('[data-ready-controls]');
+  const prev = root.querySelector('[data-ready-prev]');
+  const next = root.querySelector('[data-ready-next]');
+  const counter = root.querySelector('[data-ready-counter]');
+  if (!track || !cards.length || !controls || !prev || !next || !counter) return;
+
+  const format = (n) => String(n).padStart(2, '0');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  const sync = () => {
+    const rect = track.getBoundingClientRect();
+    const visible = cards.map((card, index) => {
+      const box = card.getBoundingClientRect();
+      const overlap = Math.min(box.right, rect.right) - Math.max(box.left, rect.left);
+      return overlap > box.width / 2 ? index + 1 : 0;
+    }).filter(Boolean);
+    const first = visible[0] || 1;
+    const last = visible[visible.length - 1] || first;
+    const label = `${format(first)}${first !== last ? '–' + format(last) : ''} / ${format(cards.length)}`;
+    if (counter.textContent !== label) counter.textContent = label;
+    prev.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+  };
+  const schedule = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; sync(); });
+  };
+  const move = (direction) => {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = cards[0].getBoundingClientRect().width + gap;
+    track.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  };
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', schedule, { passive: true });
+  track.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === 'Home' || event.key === 'End') {
+      track.scrollTo({ left: event.key === 'Home' ? 0 : track.scrollWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    } else move(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(track);
+  else window.addEventListener('resize', schedule);
+  controls.hidden = false;
+  sync();
+}
+
+document.querySelectorAll('[data-ready-carousel]').forEach(initReadyCarousel);
