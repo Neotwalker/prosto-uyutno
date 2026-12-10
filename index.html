@@ -90,9 +90,13 @@
       <button class="audience__item" type="button" data-dialog="dealers"><span class="audience__number">03</span><span><strong>Для бизнеса</strong><small>Отели, офисы и дилеры</small></span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
     </section>
     <section class="collections container" id="collections" aria-labelledby="collections-title">
-      <div class="collections__heading"><div><p class="eyebrow"><span class="eyebrow__line"></span> Пространство без лишнего</p><h2 id="collections-title">Решения для интерьера</h2></div><p>Мебель, которая легко становится частью вашего пространства.</p></div>
+      <header class="section-heading" data-reveal>
+        <p class="eyebrow section-heading__eyebrow"><span class="eyebrow__line"></span> Пространство без лишнего</p>
+        <h2 class="section-heading__title" id="collections-title">Решения для интерьера</h2>
+        <p class="section-heading__description">Мебель, которая легко становится частью вашего пространства.</p>
+      </header>
       <div class="collections__grid">
-        <article class="collection-card" data-collection>
+        <article class="collection-card" data-collection data-reveal>
           <div class="collection-card__image" data-collection-image>
             <img src="assets/images/kitchen.webp" width="1010" height="387" alt="Кухня с фасадами под дерево" loading="lazy">
             <div class="collection-card__panel" id="collection-kitchen" data-collection-panel>
@@ -103,7 +107,7 @@
           </div>
           <h3 class="collection-card__title"><button class="collection-card__link" type="button" data-collection-toggle aria-expanded="true" aria-controls="collection-kitchen"><span>Кухни</span><span class="collection-card__toggle" aria-hidden="true"></span></button></h3>
         </article>
-        <article class="collection-card" data-collection>
+        <article class="collection-card" data-collection data-reveal>
           <div class="collection-card__image" data-collection-image>
             <img src="assets/images/wardrobe.webp" alt="Встроенный шкаф с матовыми фасадами" loading="lazy">
             <div class="collection-card__panel" id="collection-storage" data-collection-panel>
@@ -114,7 +118,7 @@
           </div>
           <h3 class="collection-card__title"><button class="collection-card__link" type="button" data-collection-toggle aria-expanded="true" aria-controls="collection-storage"><span>Системы хранения</span><span class="collection-card__toggle" aria-hidden="true"></span></button></h3>
         </article>
-        <article class="collection-card" data-collection>
+        <article class="collection-card" data-collection data-reveal>
           <div class="collection-card__image" data-collection-image>
             <img src="assets/images/tv-unit.webp" alt="Мебельная композиция гостиной" loading="lazy">
             <div class="collection-card__panel" id="collection-living" data-collection-panel>
@@ -129,15 +133,13 @@
     </section>
     <section class="client-segments" id="clients" aria-labelledby="clients-title">
       <div class="client-segments__inner container">
-        <header class="client-segments__heading">
-          <div>
-            <p class="eyebrow"><span class="eyebrow__line"></span> От частного до коммерческого</p>
-            <h2 class="client-segments__title" id="clients-title">Для кого мы работаем</h2>
-          </div>
-          <p class="client-segments__intro">Гибкие решения для частных лиц и бизнеса — качественная корпусная мебель для проектов любого масштаба.</p>
+        <header class="section-heading" data-reveal>
+          <p class="eyebrow section-heading__eyebrow"><span class="eyebrow__line"></span> От частного до коммерческого</p>
+          <h2 class="section-heading__title" id="clients-title">Для кого мы работаем</h2>
+          <p class="section-heading__description">Гибкие решения для частных лиц и бизнеса — качественная корпусная мебель для проектов любого масштаба.</p>
         </header>
         <div class="client-segments__grid">
-          <article class="client-card" aria-labelledby="client-private">
+          <article class="client-card" data-reveal aria-labelledby="client-private">
             <div class="client-card__visual">
               <img src="assets/images/living.webp" width="881" height="469" alt="Жилой интерьер со встроенной корпусной мебелью" loading="lazy" decoding="async">
               <span class="client-card__label">01 / B2C</span>
@@ -152,7 +154,7 @@
               <button type="button" class="client-card__action text-link" data-dialog="callback">Обсудить ваш проект <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
             </div>
           </article>
-          <article class="client-card" aria-labelledby="client-business">
+          <article class="client-card" data-reveal aria-labelledby="client-business">
             <div class="client-card__visual client-card__visual--business">
               <img src="assets/images/commercial.webp" width="1280" height="445" alt="Коммерческий интерьер с древесными панелями и зоной отдыха" loading="lazy" decoding="async">
               <span class="client-card__label">02 / B2B</span>

@@ -194,3 +194,20 @@ function initCollectionCard(card) {
 }
 
 document.querySelectorAll('[data-collection]').forEach(initCollectionCard);
+
+/* Play a single timed reveal as each section or card enters the viewport. */
+function initReveals() {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('motion-reveal');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0 });
+
+  document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+}
+
+initReveals();

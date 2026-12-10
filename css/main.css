@@ -16,7 +16,7 @@
   --normal: 360ms;
   --slide: 520ms;
   --press: 120ms;
-  --reveal: 560ms;
+  --reveal: .7s;
   --card-motion: 780ms;
   --card-toggle-motion: 480ms;
   --card-ease: cubic-bezier(.45, 0, .25, 1);
@@ -116,9 +116,25 @@ h1, h2, p, figure { margin: 0; }
 .audience__item small { display: block; color: var(--text-muted); font-size: 13px; margin-top: 3px; }
 .audience__item .icon { width: 20px; height: 20px; color: var(--accent-strong); }
 .collections { padding-block: 92px 80px; }
-.collections__heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 32px; }
-.collections__heading h2 { font: 400 clamp(35px, 3.25vw, 54px)/1.1 var(--font-display); letter-spacing: -.035em; margin-top: 15px; }
-.collections__heading > p { color: var(--text-muted); font-size: 15px; max-width: 300px; }
+/* Shared section heading: eyebrow, title, then description. */
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 32px;
+}
+.section-heading__title {
+  margin: 0;
+  font: 400 clamp(35px, 3.25vw, 54px)/1.1 var(--font-display);
+  letter-spacing: -.035em;
+}
+.section-heading__description {
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
 .collections__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
 /* Collection cards: progressively enhanced, inline disclosure. */
 .collection-card { min-width: 0; }
@@ -186,9 +202,6 @@ h1, h2, p, figure { margin: 0; }
 }
 /* Client segments — B2C / B2B. */
 .client-segments { padding-block: 80px 88px; background: var(--warm); margin-bottom: 80px; }
-.client-segments__heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: end; gap: 24px 48px; margin-bottom: 36px; }
-.client-segments__title { margin-top: 15px; font: 400 clamp(35px, 3.25vw, 54px)/1.1 var(--font-display); letter-spacing: -.035em; }
-.client-segments__intro { color: var(--text-muted); font-size: 15px; line-height: 1.65; }
 .client-segments__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .client-card { min-width: 0; display: flex; flex-direction: column; background: var(--surface); }
 .client-card__visual { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: var(--muted); }
@@ -209,12 +222,10 @@ h1, h2, p, figure { margin: 0; }
 .client-card__action.text-link { margin-top: auto; width: 100%; justify-content: space-between; min-height: 50px; border-top: 1px solid var(--line); font-size: 15px; transition: color var(--fast) var(--ease), border-color var(--normal) var(--ease); }
 .client-card__action:is(:hover, :focus-visible) { border-color: var(--accent-strong); }
 @media (max-width: 991px) {
-  .client-segments__heading { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: 24px; }
   .client-card__visual { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 767px) {
   .client-segments { padding-block: 52px 56px; margin-bottom: 56px; }
-  .client-segments__heading { grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px; }
   .client-segments__grid { grid-template-columns: 1fr; gap: 20px; }
   .client-card__body { padding: 24px; }
 }
@@ -286,8 +297,7 @@ h1, h2, p, figure { margin: 0; }
   .audience__number { display: inline; }
   .audience__item + .audience__item { border-left: 0; border-top: 1px solid var(--line); }
   .collections { padding-block: 56px; }
-  .collections__heading { display: block; }
-  .collections__heading > p { margin-top: 14px; }
+  .section-heading { gap: 14px; margin-bottom: 24px; }
   .collections__grid { grid-template-columns: 1fr; }
   .site-footer { flex-direction: column; }
   .dialog__inner { padding: 40px 24px 28px; }
@@ -347,11 +357,9 @@ h1, h2, p, figure { margin: 0; }
   .site-header__contact + .site-header__menu { margin-left: auto; }
 }
 
-/* Progressive enhancement: content remains visible when scroll-driven animation is unavailable. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .collections__heading, .collection-card, .client-segments__heading, .client-card { animation: section-in linear both; animation-timeline: view(); animation-range: entry 0% entry 36%; }
-  }
+/* Time-based reveal: 700 ms regardless of scroll speed. Content stays visible without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-reveal { animation: section-in var(--reveal) var(--ease) both; }
 }
 @keyframes section-in { from { opacity: .72; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
