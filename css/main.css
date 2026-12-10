@@ -506,7 +506,6 @@ html:has(.dialog[open]) { overflow: hidden; }
 .request-form__input::placeholder { color: var(--text-muted); opacity: .8; }
 .request-form__input:focus { outline: none; border-color: var(--accent-strong); box-shadow: 0 0 0 1px var(--accent-strong); }
 .request-form__input--textarea { resize: vertical; min-height: 84px; max-height: 220px; }
-.request-form__note { font-size: 12px; line-height: 1.5; color: var(--text-muted); }
 .request-form__submit { width: 100%; }
 .request-form__result { display: grid; gap: 16px; margin-top: 24px; color: var(--text-muted); }
 .request-form__result-title { font: 500 28px/1.15 var(--font-display); color: var(--text); }
