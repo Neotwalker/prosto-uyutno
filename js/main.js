@@ -1,3 +1,61 @@
+/* Phone mask adapted from the MA frontend: +_ (___) ___ __-__. */
+const phoneMaskPattern = '+_ (___) ___ __-__';
+const phoneMaxDigits = 11;
+const phoneDigits = (value = '') => String(value).replace(/\D/g, '');
+function formatPhoneDigits(value) {
+  const digits = phoneDigits(value).slice(0, phoneMaxDigits);
+  let index = 0;
+  let pending = '';
+  let formatted = '';
+  for (const char of phoneMaskPattern) {
+    if (char === '_') {
+      if (index >= digits.length) break;
+      formatted += pending + digits[index++];
+      pending = '';
+    } else pending += char;
+  }
+  return formatted;
+}
+function phoneCaretPosition(value, count) {
+  if (!count) return 0;
+  for (let i = 0; i < value.length; i++) {
+    if (/\d/.test(value[i]) && --count === 0) return i + 1;
+  }
+  return value.length;
+}
+function initPhoneMask(input, onInput = () => {}) {
+  const applyMask = () => {
+    const cursor = input.selectionStart ?? input.value.length;
+    const count = phoneDigits(input.value.slice(0, cursor)).length;
+    const value = formatPhoneDigits(input.value);
+    input.value = value;
+    if (document.activeElement === input) {
+      const position = phoneCaretPosition(value, Math.min(count, phoneMaxDigits));
+      input.setSelectionRange(position, position);
+    }
+  };
+  input.addEventListener('beforeinput', (event) => {
+    // Delete a digit rather than a separator when editing in the middle.
+    if (!['deleteContentBackward', 'deleteContentForward'].includes(event.inputType)) return;
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    if (start !== end || start === null) return;
+    const backward = event.inputType === 'deleteContentBackward';
+    const adjacent = backward ? start - 1 : start;
+    if (adjacent < 0 || adjacent >= input.value.length || /\d/.test(input.value[adjacent])) return;
+    let target = adjacent;
+    while (target >= 0 && target < input.value.length && !/\d/.test(input.value[target])) target += backward ? -1 : 1;
+    if (target < 0 || target >= input.value.length) return;
+    event.preventDefault();
+    input.setRangeText('', target, target + 1, 'end');
+    applyMask();
+    onInput();
+  });
+  input.addEventListener('input', () => { applyMask(); onInput(); });
+  input.addEventListener('change', () => { applyMask(); onInput(); });
+  return applyMask;
+}
+
 const modal = document.querySelector('[data-modal]');
 const messages = {
   assistant: ['ИИ-помощник', 'В полной версии сайта помощник сможет ответить на вопросы о мебели, материалах, комплектации и заказах. Сейчас это демонстрация интерфейса — ИИ-сервис ещё не подключён.'],
@@ -23,14 +81,14 @@ if (modal) {
   const requestTypes = new Set(['callback', 'ready', 'dealers']);
   const validatePhone = () => {
     const value = phone.value.trim();
-    const digits = value.replace(/\D/g, '');
-    phone.setCustomValidity(!value || (/^\+?[\d\s().-]+$/.test(value) && digits.length >= 10 && digits.length <= 15) ? '' : 'Укажите корректный номер телефона.');
+    phone.setCustomValidity(!value || phoneDigits(value).length === phoneMaxDigits ? '' : 'Введите номер телефона полностью (11 цифр).');
   };
   const validateName = () => name.setCustomValidity(name.value && !name.value.trim() ? 'Укажите ваше имя.' : '');
-  phone.addEventListener('input', validatePhone);
+  const applyPhoneMask = initPhoneMask(phone, validatePhone);
   name.addEventListener('input', validateName);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    applyPhoneMask();
     validatePhone();
     validateName();
     if (!form.reportValidity()) return;
