@@ -292,6 +292,63 @@ h1, h2, p, figure { margin: 0; }
   .client-card__body { padding: 24px; }
 }
 @media (max-width: 479px) { .client-card__body { padding: 20px; } }
+/* Brand philosophy — editorial composition. */
+.brand-style { margin-bottom: 88px; }
+.brand-style__composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, .66fr);
+  align-items: start;
+  gap: clamp(24px, 3.2vw, 48px);
+}
+.brand-style__figure { min-width: 0; }
+.brand-style__image { width: 100%; height: auto; object-fit: cover; background: var(--muted); }
+.brand-style__figure--interior .brand-style__image { aspect-ratio: 461 / 588; }
+.brand-style__figure--detail { align-self: end; }
+.brand-style__figure--detail .brand-style__image { aspect-ratio: 353 / 588; }
+.brand-style__caption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.brand-style__caption span { color: var(--accent-strong); font-size: 11px; }
+.brand-style__copy { min-width: 0; align-self: center; padding-block: 16px; }
+.brand-style__statement {
+  font: 500 clamp(29px, 3vw, 46px)/1.12 var(--font-display);
+  letter-spacing: -.025em;
+}
+.brand-style__statement em { color: var(--accent-strong); font-weight: inherit; }
+.brand-style__text {
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+@media (max-width: 1100px) {
+  .brand-style__composition { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .brand-style__figure--interior { grid-row: span 2; }
+  .brand-style__copy { padding-block: 0; }
+  .brand-style__figure--detail { max-width: 220px; justify-self: end; }
+  .brand-style__figure--detail .brand-style__image { aspect-ratio: 4 / 3; object-position: center 45%; }
+}
+@media (max-width: 767px) {
+  .brand-style { margin-bottom: 56px; }
+  .brand-style__composition { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .brand-style__figure--interior { grid-row: auto; }
+  .brand-style__figure--interior .brand-style__image { aspect-ratio: 4 / 5; }
+  .brand-style__statement { font-size: clamp(32px, 8vw, 42px); }
+  .brand-style__text { margin-top: 20px; padding-top: 18px; }
+  .brand-style__figure--detail { width: 68%; max-width: 280px; }
+  .brand-style__figure--detail .brand-style__image { aspect-ratio: 353 / 588; }
+}
+
 .site-footer { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-block: 22px; font-size: 12px; color: var(--text-muted); }
 .dialog { width: min(520px,calc(100% - 32px)); max-height: calc(100% - 40px); padding: 0; color: var(--text); background: var(--warm); border: 1px solid var(--line); }
 .dialog::backdrop { background: rgb(26 25 23 / .58); }
