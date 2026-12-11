@@ -1,0 +1,59 @@
+/* Homepage-only demo interactions; preserve the approved page composition. */
+.demo-float {
+  position: fixed; z-index: 20; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 20px;
+  background: var(--text); color: #fff; border: 1px solid transparent; border-radius: 100px;
+  box-shadow: 0 8px 26px rgb(51 51 48 / .18); font-size: 13px; font-weight: 600;
+  transition: background-color var(--normal) var(--ease), box-shadow var(--normal) var(--ease), transform var(--normal) var(--ease);
+}
+.demo-float .icon { width: 23px; height: 23px; color: #f1d0c3; }
+.demo-float:is(:hover, :focus-visible) { background: var(--accent-strong); box-shadow: 0 12px 30px rgb(51 51 48 / .22); transform: translateY(-3px); }
+.demo-float:active { transform: translateY(0); }
+.demo-float:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 4px; }
+.ready-card__visual { position: relative; }
+.demo-card-actions { position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 8px; }
+.demo-card-action {
+  display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgb(51 51 48 / .1); border-radius: 50%;
+  color: var(--text); background: rgb(255 255 255 / .94);
+  transition: color var(--normal) var(--ease), background-color var(--normal) var(--ease), border-color var(--normal) var(--ease), transform var(--normal) var(--ease);
+}
+.demo-card-action:is(:hover, :focus-visible) { color: var(--accent-strong); background: #fff; transform: translateY(-2px); }
+.demo-card-action[aria-pressed="true"] { color: #fff; border-color: var(--accent-strong); background: var(--accent-strong); }
+.demo-card-action[aria-pressed="true"] [href="#i-heart"] { fill: currentColor; }
+.demo-card-action:active { transform: scale(.96); }
+.demo-count { position: absolute; top: 2px; right: 0; min-width: 17px; height: 17px; padding: 0 4px; display: grid; place-items: center; color: #fff; background: var(--accent-strong); border-radius: 100px; font: 600 10px/1 var(--font-body); pointer-events: none; }
+.demo-count[hidden], [data-demo-body][hidden], [data-demo-original][hidden] { display: none !important; }
+.site-header__actions [data-dialog="cart"], .site-header__actions [data-dialog="favorites"] { position: relative; }
+.demo-panel { margin-top: 20px; display: grid; gap: 16px; }
+.demo-panel__note { font-size: 12px; line-height: 1.6; color: var(--text-muted); }
+.demo-empty { display: grid; gap: 14px; justify-items: start; padding: 20px; background: var(--warm); }
+.demo-empty > .icon { width: 32px; height: 32px; color: var(--accent-strong); }
+.demo-items { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; max-height: min(42vh, 360px); overflow-y: auto; }
+.demo-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) 44px; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.demo-item img { width: 64px; height: 72px; object-fit: cover; }
+.demo-item strong { display: block; font-size: 14px; font-weight: 600; }
+.demo-item small { display: block; color: var(--text-muted); font-size: 12px; margin-top: 4px; }
+.demo-item__remove { border-radius: 50%; }
+.demo-panel .button { width: 100%; justify-content: space-between; }
+.demo-panel .text-link { justify-self: start; }
+.demo-chat { display: grid; gap: 10px; max-height: min(32vh, 280px); overflow: auto; overscroll-behavior: contain; padding: 2px 4px 2px 0; }
+.demo-chat__message { max-width: 94%; padding: 12px 14px; background: var(--warm); border-radius: 2px 14px 14px; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.demo-chat__message--user { justify-self: end; background: var(--text); color: #fff; border-radius: 14px 2px 14px 14px; }
+.demo-chat__questions { display: flex; flex-wrap: wrap; gap: 7px; }
+.demo-chat__question { padding: 8px 12px; min-height: 40px; background: transparent; border: 1px solid var(--line); border-radius: 100px; font-size: 12px; transition: color var(--normal) var(--ease), background-color var(--normal) var(--ease), border-color var(--normal) var(--ease); }
+.demo-chat__question:is(:hover, :focus-visible) { background: var(--warm); color: var(--accent-strong); border-color: var(--accent); }
+.demo-chat__form { display: flex; align-items: stretch; gap: 8px; }
+.demo-chat__input { flex: 1; min-width: 0; width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); background: #fff; font: 14px var(--font-body); }
+.demo-chat__input:focus { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+.demo-chat__send { display: grid; place-items: center; width: 48px; flex: 0 0 48px; border: none; background: var(--text); color: #fff; transition: background-color var(--normal) var(--ease); }
+.demo-chat__send:is(:hover, :focus-visible) { background: var(--accent-strong); }
+.demo-notification { position: fixed; z-index: 21; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); max-width: calc(100vw - 32px); padding: 10px 18px; border-radius: 3px; background: var(--text); color: #fff; font-size: 13px; box-shadow: 0 8px 26px rgb(51 51 48 / .15); pointer-events: none; opacity: 0; transform: translate(-50%, 8px); transition: opacity var(--normal) var(--ease), transform var(--normal) var(--ease); }
+.demo-notification--visible { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 767px) {
+  .demo-float { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); width: 54px; min-height: 54px; padding: 0; justify-content: center; }
+  .demo-float__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .demo-card-action { width: 44px; height: 44px; }
+  .demo-notification { bottom: max(80px, calc(env(safe-area-inset-bottom) + 70px)); }
+  .demo-chat__input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .demo-float, .demo-card-action, .demo-notification, .demo-chat__question, .demo-chat__send { transition: none; } }
