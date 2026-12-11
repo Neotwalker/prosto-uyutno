@@ -952,3 +952,12 @@ function initFancybox() {
   });
 }
 initFancybox();
+
+/* Shared footer document actions: legal files have not yet been provided. */
+document.querySelectorAll('[data-footer-policy], [data-footer-details]').forEach(control => {
+  control.addEventListener('click', event => {
+    event.preventDefault();
+    const policy = control.hasAttribute('data-footer-policy');
+    showToast(policy ? 'Политика конфиденциальности' : 'Реквизиты компании', 'Документ пока недоступен.', 'info');
+  });
+});

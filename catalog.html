@@ -74,7 +74,47 @@
     </header>
     <a class="button button--primary" href="index.html">На главную <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </main>
-  <footer class="site-footer container"><span>PROSTO&UYUTNO · Дизайн-концепция</span></footer>
+  <footer class="site-footer">
+    <div class="site-footer__main container">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="index.html"><img src="assets/images/logo.webp" width="880" height="185" alt="PROSTO&UYUTNO, мебельная фабрика" loading="lazy" decoding="async"></a>
+        <p>Производство корпусной мебели для вашего дома и бизнеса.</p>
+        <span class="site-footer__motto">Все гениальное просто&amp;уютно!</span>
+      </div>
+      <nav class="site-footer__column" aria-label="Навигация в подвале">
+        <h2 class="site-footer__heading">Компания</h2>
+        <a class="site-footer__link" href="index.html">Главная</a>
+        <a class="site-footer__link" href="about.html">О нас</a>
+        <a class="site-footer__link" href="projects.html">Наши проекты</a>
+        <a class="site-footer__link" href="contacts.html">Контакты</a>
+      </nav>
+      <nav class="site-footer__column" aria-label="Покупателям и партнёрам">
+        <h2 class="site-footer__heading">Покупателям</h2>
+        <a class="site-footer__link" href="catalog.html">Каталог мебели</a>
+        <a class="site-footer__link" href="index.html#ready-solutions">Готовые решения</a>
+        <a class="site-footer__link" href="index.html#planner-configurator">Собрать проект</a>
+        <a class="site-footer__link" href="index.html#dealer-partners">Для дилеров</a>
+        <button class="site-footer__link" type="button" data-dialog="account">Личный кабинет</button>
+      </nav>
+      <div class="site-footer__column site-footer__contact">
+        <h2 class="site-footer__heading">На связи</h2>
+        <a class="site-footer__phone" href="tel:+79915883762">+7 (991) 588-37-62</a>
+        <a class="site-footer__link" href="mailto:Info@prostouyutno.ru">Info@prostouyutno.ru</a>
+        <a class="site-footer__link" href="https://t.me/prostoanduyutno" target="_blank" rel="noopener noreferrer">Telegram <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+        <button type="button" class="text-link site-footer__callback" data-dialog="callback" data-request-kind="callback">Заказать звонок <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
+      </div>
+    </div>
+    <div class="site-footer__bar">
+      <div class="site-footer__legal container">
+        <span>© 2026 PROSTO&amp;UYUTNO</span>
+        <div class="site-footer__documents">
+          <a class="site-footer__link" href="#" data-footer-policy>Политика конфиденциальности</a>
+          <button type="button" class="site-footer__link" data-footer-details>Реквизиты компании</button>
+        </div>
+        <a class="site-footer__top" href="#main" aria-label="Вернуться к началу страницы">Наверх <svg class="icon" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+      </div>
+    </div>
+  </footer>
   <dialog class="dialog" data-modal aria-labelledby="dialog-title"><div class="dialog__inner"><button type="button" class="icon-button dialog__close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><p class="eyebrow"><span class="eyebrow__line"></span> PROSTO&UYUTNO</p><h2 class="dialog__title" id="dialog-title"></h2><p class="dialog__text" data-dialog-text></p><form class="request-form" data-request-form hidden>
       <label class="request-form__field"><span class="request-form__label">Ваше имя <span aria-hidden="true">*</span></span><input class="request-form__input" type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" maxlength="80" required></label>
       <label class="request-form__field"><span class="request-form__label">Телефон <span aria-hidden="true">*</span></span><input class="request-form__input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___ __-__" maxlength="18" required></label>
