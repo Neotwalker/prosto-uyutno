@@ -824,7 +824,8 @@ function initAuthDialog() {
 }
 initAuthDialog();
 
-/* Accessible project collage viewer; original image links remain usable without JS. */
+/* Native gallery fallback: retained for blocked CDN requests and slow connections. */
+let fancyboxReady = false;
 function initProjectGallery(root) {
   const links = [...root.querySelectorAll('[data-work-image]')];
   if (!links.length || typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
@@ -852,7 +853,7 @@ function initProjectGallery(root) {
     link.setAttribute('aria-haspopup', 'dialog');
     link.setAttribute('aria-controls', dialog.id);
     link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      if (fancyboxReady || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
       if (dialog.open) return;
       trigger = link;
@@ -876,3 +877,78 @@ function initProjectGallery(root) {
   dialog.addEventListener('close', () => { if (!dialog.open) trigger?.focus({ preventScroll: true }); });
 }
 document.querySelectorAll('.project-works').forEach(initProjectGallery);
+
+/* Fancybox 6 — progressive enhancement for all grouped media links.
+   Trial use on the design concept only; obtain a production license before launch. */
+function initFancybox() {
+  const selector = '[data-fancybox]';
+  if (!document.querySelector(selector)) return;
+
+  const base = 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/';
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = base + 'fancybox.css';
+  const script = document.createElement('script');
+  script.src = base + 'fancybox.umd.js';
+  script.async = true;
+
+  const load = (element) => new Promise((resolve, reject) => {
+    element.addEventListener('load', resolve, { once: true });
+    element.addEventListener('error', reject, { once: true });
+    document.head.append(element);
+  });
+
+  Promise.all([load(stylesheet), load(script)]).then(() => {
+    if (typeof window.Fancybox?.bind !== 'function') throw new Error('Fancybox unavailable');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.Fancybox.bind(selector, {
+      theme: 'dark',
+      zoomEffect: !reducedMotion,
+      showClass: reducedMotion ? false : 'f-fadeIn',
+      hideClass: reducedMotion ? false : 'f-fadeOut',
+      mainStyle: {
+        '--f-button-border-radius': '2px',
+        '--f-thumb-border-radius': '2px',
+        '--f-thumb-width': '82px',
+        '--f-thumb-height': '64px'
+      },
+      l10n: {
+        CLOSE: 'Закрыть',
+        NEXT: 'Следующее изображение',
+        PREV: 'Предыдущее изображение',
+        MODAL: 'Чтобы закрыть окно, нажмите Escape',
+        ERROR: 'Не удалось загрузить изображение. Попробуйте ещё раз.',
+        ELEMENT_NOT_FOUND: 'Элемент не найден',
+        IFRAME_ERROR: 'Не удалось загрузить страницу',
+        NO_CAPTION: 'Без подписи',
+        GOTO: 'Перейти к изображению №%d',
+        DOWNLOAD: 'Скачать',
+        TOGGLE_FULLSCREEN: 'Полноэкранный режим',
+        TOGGLE_EXPAND: 'Полный размер',
+        TOGGLE_THUMBS: 'Миниатюры',
+        TOGGLE_AUTOPLAY: 'Слайд-шоу',
+        TOGGLE_SIDEBAR: 'Боковая панель'
+      },
+      Carousel: {
+        Thumbs: { type: 'classic' },
+        Toolbar: {
+          display: {
+            left: ['counter'],
+            middle: [],
+            right: ['toggleFull', 'thumbs', 'close']
+          }
+        }
+      }
+    });
+    fancyboxReady = true;
+    document.querySelectorAll(selector).forEach(link => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.removeAttribute('aria-controls');
+    });
+  }).catch(() => {
+    // The existing native viewer keeps working when the external assets fail.
+    stylesheet.remove();
+    script.remove();
+  });
+}
+initFancybox();
