@@ -823,3 +823,56 @@ function initAuthDialog() {
   }
 }
 initAuthDialog();
+
+/* Accessible project collage viewer; original image links remain usable without JS. */
+function initProjectGallery(root) {
+  const links = [...root.querySelectorAll('[data-work-image]')];
+  if (!links.length || typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'dialog project-gallery-dialog';
+  dialog.id = 'project-gallery-dialog';
+  dialog.setAttribute('aria-labelledby', 'project-gallery-dialog-title');
+  dialog.innerHTML = `<div class="dialog__inner"><header class="project-gallery-dialog__header"><h2 id="project-gallery-dialog-title" class="project-gallery-dialog__title"></h2><button class="icon-button" type="button" data-gallery-close aria-label="Закрыть галерею"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header><img class="project-gallery-dialog__image" alt=""><div class="project-gallery-dialog__controls"><span class="project-gallery-dialog__counter" aria-live="polite"></span><div class="project-gallery-dialog__arrows"><button class="ready-carousel__arrow" type="button" data-gallery-prev aria-label="Предыдущий проект"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="ready-carousel__arrow" type="button" data-gallery-next aria-label="Следующий проект"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div></div>`;
+  document.body.append(dialog);
+  const title = dialog.querySelector('h2');
+  const image = dialog.querySelector('img');
+  const counter = dialog.querySelector('.project-gallery-dialog__counter');
+  const close = dialog.querySelector('[data-gallery-close]');
+  let current = 0, trigger = null;
+  function show(index) {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    const source = link.querySelector('img');
+    title.textContent = link.dataset.workTitle;
+    image.alt = source.alt;
+    image.src = source.currentSrc || source.src;
+    counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(links.length).padStart(2, '0')}`;
+  }
+  links.forEach((link, index) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', dialog.id);
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      if (dialog.open) return;
+      trigger = link;
+      show(index);
+      dialog.showModal();
+      close.focus({ preventScroll: true });
+    });
+  });
+  dialog.querySelector('[data-gallery-prev]').addEventListener('click', () => show(current - 1));
+  dialog.querySelector('[data-gallery-next]').addEventListener('click', () => show(current + 1));
+  dialog.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault(); show(current + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => { if (!dialog.open) trigger?.focus({ preventScroll: true }); });
+}
+document.querySelectorAll('.project-works').forEach(initProjectGallery);
