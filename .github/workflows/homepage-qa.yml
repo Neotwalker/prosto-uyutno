@@ -1,0 +1,61 @@
+name: Homepage QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'css/**'
+      - 'js/**'
+      - 'assets/**'
+      - 'tests/homepage-qa.mjs'
+      - '.github/workflows/homepage-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homepage-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  homepage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: npm install --no-save --no-package-lock playwright@1.51.1 lighthouse@12.4.0
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Start preview
+        run: |
+          mkdir -p qa-report
+          python3 -m http.server 8000 --bind 127.0.0.1 > qa-report/server.log 2>&1 &
+          for attempt in {1..20}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Check JavaScript syntax
+        run: |
+          node --check js/main.js
+          node --check js/demo-interactions.js
+      - name: Responsive and interactive browser checks
+        run: node tests/homepage-qa.mjs
+      - name: Lighthouse mobile
+        if: always()
+        run: npx --no-install lighthouse http://127.0.0.1:8000/ --quiet --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=qa-report/lighthouse-mobile
+      - name: Lighthouse desktop
+        if: always()
+        run: npx --no-install lighthouse http://127.0.0.1:8000/ --preset=desktop --quiet --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=qa-report/lighthouse-desktop
+      - name: Upload QA screenshots and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-qa
+          path: qa-report/
+          retention-days: 7
