@@ -80,7 +80,7 @@
             <a class="factory-contacts__phone" href="tel:+79915883762">+7 (991) 588-37-62</a>
             <div class="factory-contacts__channels">
               <a class="text-link factory-contacts__channel" href="mailto:Info@prostouyutno.ru">Info@prostouyutno.ru <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
-              <a class="text-link factory-contacts__channel" href="https://t.me/prostoanduyutno" target="_blank" rel="noopener noreferrer">Telegram <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+              <div class="social-links" aria-label="Социальные сети"><a class="social-links__link" href="https://t.me/prostoanduyutno" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="assets/icons/telegram.svg" alt="" width="24" height="24"> <span>Telegram</span></a><a class="social-links__link" href="#" data-social-placeholder aria-label="ВКонтакте"><img src="assets/icons/vk.svg" alt="" width="24" height="24"> <span>VK</span></a></div>
             </div>
             <div class="factory-contacts__actions">
               <button class="button button--primary" type="button" data-dialog="callback">Оставить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -102,7 +102,22 @@
             </article>
           </div>
         </div>
+        <div class="factory-contacts__map" data-reveal>
+          <iframe class="factory-contacts__map-frame" title="Офис на Яндекс Картах — Москва, улица Бажова, 17, строение 1" src="https://yandex.ru/map-widget/v1/?ll=37.6663399%2C55.8386080&amp;pt=37.6663399%2C55.8386080%2Cpm2rdm&amp;z=16&amp;scroll=false" width="100%" height="360" loading="lazy" allowfullscreen></iframe>
+        </div>
       </div>
+    </section>
+    <section class="company-details container" id="company-details" aria-labelledby="company-details-title">
+      <header class="section-heading"><h2 class="section-heading__title" id="company-details-title">Реквизиты компании</h2><p class="section-heading__description">Демонстрационные реквизиты. Не для платежей.</p></header>
+      <dl class="company-details__list">
+        <div><dt>ИНН</dt><dd>0000000000</dd></div>
+        <div><dt>КПП</dt><dd>000000000</dd></div>
+        <div><dt>ОГРН</dt><dd>0000000000000</dd></div>
+        <div><dt>Расчётный счёт</dt><dd>00000000000000000000</dd></div>
+        <div><dt>БИК</dt><dd>000000000</dd></div>
+        <div><dt>Корреспондентский счёт</dt><dd>00000000000000000000</dd></div>
+      </dl>
+      <a class="button button--primary" href="assets/documents/company-details-demo.txt" download>Скачать реквизиты <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </section>
   </main>
   <footer class="site-footer">
@@ -131,7 +146,7 @@
         <h2 class="site-footer__heading">На связи</h2>
         <a class="site-footer__phone" href="tel:+79915883762">+7 (991) 588-37-62</a>
         <a class="site-footer__link" href="mailto:Info@prostouyutno.ru">Info@prostouyutno.ru</a>
-        <a class="site-footer__link" href="https://t.me/prostoanduyutno" target="_blank" rel="noopener noreferrer">Telegram <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+        <div class="social-links" aria-label="Социальные сети"><a class="social-links__link" href="https://t.me/prostoanduyutno" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="assets/icons/telegram.svg" alt="" width="24" height="24"> <span>Telegram</span></a><a class="social-links__link" href="#" data-social-placeholder aria-label="ВКонтакте"><img src="assets/icons/vk.svg" alt="" width="24" height="24"> <span>VK</span></a></div>
         <button type="button" class="text-link site-footer__callback" data-dialog="callback" data-request-kind="callback">Заказать звонок <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button>
       </div>
     </div>
@@ -140,7 +155,7 @@
         <span>© 2026 PROSTO&amp;UYUTNO</span>
         <div class="site-footer__documents">
           <a class="site-footer__link" href="#" data-footer-policy>Политика конфиденциальности</a>
-          <button type="button" class="site-footer__link" data-footer-details>Реквизиты компании</button>
+          <a class="site-footer__link" href="contacts.html#company-details">Реквизиты компании</a>
         </div>
         <a class="site-footer__top" href="#main" aria-label="Вернуться к началу страницы">Наверх <svg class="icon" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
       </div>

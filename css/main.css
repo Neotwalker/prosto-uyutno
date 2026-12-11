@@ -937,3 +937,19 @@ html:has(.dialog[open]) { overflow: hidden; }
 @media (max-width: 1100px) { .site-footer__main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; } .site-footer__legal { flex-wrap: wrap; } }
 @media (max-width: 767px) { .factory-contacts__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } .site-footer__main { padding-block: 32px; gap: 28px 20px; } .site-footer__brand, .site-footer__contact { grid-column: 1 / -1; } .site-footer__legal { align-items: flex-start; } .site-footer__documents { flex-basis: 100%; order: 2; } }
 @media (max-width: 479px) { .factory-contacts__actions .button { width: 100%; } .site-footer__main { column-gap: 12px; } .site-footer__documents { flex-direction: column; align-items: flex-start; gap: 10px; } }
+
+/* Brand marks and embedded map; existing design tokens. */
+.social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; max-width: 100%; }
+.social-links__link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 13px; transition: color var(--normal) var(--ease); }
+.social-links__link img { display: block; width: 24px; height: 24px; flex: 0 0 24px; transition: transform var(--normal) var(--ease); }
+.social-links__link:is(:hover, :focus-visible) { color: var(--accent-strong); }
+.social-links__link:is(:hover, :focus-visible) img { transform: translateY(-2px); }
+.factory-contacts__map { margin-top: clamp(24px, 3.2vw, 46px); background: var(--warm); border: 1px solid var(--line); }
+.factory-contacts__map-frame { display: block; width: 100%; height: clamp(280px, 31vw, 420px); border: 0; }
+.company-details { padding-block: 0 var(--section-space); scroll-margin-top: 85px; }
+.company-details__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0 0 28px; }
+.company-details__list > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 12px; border-top: 1px solid var(--line); padding-block: 14px; }
+.company-details__list dt { font-size: 13px; color: var(--text-muted); }
+.company-details__list dd { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 767px) { .company-details__list { grid-template-columns: minmax(0, 1fr); } .factory-contacts__channels .social-links { flex-basis: 100%; } }
+@media (max-width: 479px) { .company-details__list > div { grid-template-columns: minmax(0, 1fr); gap: 5px; } .company-details .button { width: 100%; } }
