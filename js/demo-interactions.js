@@ -39,7 +39,6 @@ if (modal && info && main) {
   body.className = 'demo-panel';
   body.hidden = true;
   info.append(original, body);
-  let mode = '';
   function buttonLabel(kind, selected, title) {
     if (kind === 'favorites') return (selected ? 'Убрать из избранного: ' : 'Добавить в избранное: ') + title;
     return (selected ? 'Убрать из корзины: ' : 'Добавить в корзину: ') + title;
@@ -104,7 +103,19 @@ if (modal && info && main) {
     a.href = href;
     a.textContent = text + ' ';
     a.insertAdjacentHTML('beforeend', icon('arrow'));
-    a.addEventListener('click', () => modal.close());
+    a.addEventListener('click', event => {
+      const target = document.getElementById(href.slice(1));
+      if (!target) { modal.close(); return; }
+      event.preventDefault();
+      modal.addEventListener('close', () => {
+        if (modal.open) return;
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        if (location.hash !== href) history.pushState(null, '', href);
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }, { once: true });
+      modal.close();
+    });
     return a;
   }
   function renderList(kind) {
@@ -206,8 +217,14 @@ if (modal && info && main) {
     const trigger = event.target.closest('[data-dialog]');
     if (!trigger || !modal.open) return;
     const type = trigger.dataset.dialog;
-    if (!demoTypes.has(type)) return;
-    mode = type;
+    if (!demoTypes.has(type)) {
+      modal.classList.remove('dialog--demo');
+      body.hidden = true;
+      original.hidden = false;
+      body.replaceChildren();
+      return;
+    }
+    modal.classList.add('dialog--demo');
     original.hidden = true;
     body.hidden = false;
     const description = modal.querySelector('[data-dialog-text]');
@@ -215,7 +232,8 @@ if (modal && info && main) {
     if (type === 'assistant') renderAssistant(); else renderList(type);
   });
   modal.addEventListener('close', () => {
-    mode = '';
+    if (modal.open) return;
+    modal.classList.remove('dialog--demo');
     body.hidden = true;
     original.hidden = false;
     body.replaceChildren();

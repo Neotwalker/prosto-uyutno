@@ -57,3 +57,49 @@
   .demo-chat__input { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .demo-float, .demo-card-action, .demo-notification, .demo-chat__question, .demo-chat__send { transition: none; } }
+
+/* Narrow-screen polish; no changes to the accepted desktop composition. */
+@media (max-width: 1024px) {
+  #main > section[id], #main { scroll-margin-top: 88px; }
+  .mobile-menu__navigation .site-header__actions { align-items: center; }
+  .mobile-menu__navigation .site-header__actions .icon-button { flex: 0 0 44px; }
+  .mobile-menu__navigation .demo-count { top: 0; right: 0; }
+}
+@media (max-width: 767px) {
+  .site-header__menu { flex: 0 0 44px; }
+  .site-header__logo { min-width: 0; }
+  .hero__content, .hero__visual, .audience__item, .ready-carousel__toolbar, .planner-preview__bar { min-width: 0; }
+  .hero__actions > *, .factory-contacts__actions > * { max-width: 100%; }
+  .ready-carousel__controls { flex: 0 0 auto; }
+  .ready-carousel__label { min-width: 0; }
+  .ready-carousel__track { padding-top: 4px; }
+  .demo-card-actions { top: 10px; right: 10px; }
+  .demo-card-action:focus-visible { outline-offset: 2px; }
+  .planner-preview__select { font-size: 16px; }
+  .planner-preview__bar { flex-wrap: wrap; }
+  .site-footer__legal { padding-bottom: max(80px, calc(env(safe-area-inset-bottom) + 72px)); }
+  .demo-panel { min-width: 0; }
+  .demo-chat__question { max-width: 100%; text-align: left; }
+  .dialog--demo .dialog__inner { padding: 38px 20px 24px; }
+  .dialog--demo .dialog__title { font-size: 32px; }
+  .dialog--demo .dialog__text { font-size: 14px; margin-top: 12px; }
+  .demo-panel .button { padding-inline: 14px; }
+  .demo-item { grid-template-columns: 56px minmax(0, 1fr) 44px; gap: 10px; }
+  .demo-item img { width: 56px; height: 64px; }
+}
+@media (max-width: 374px) {
+  .hero__content { padding-inline: 18px; }
+  .hero__actions .button { width: 100%; padding-inline: 12px; gap: 10px; }
+  .hero__photo-label { font-size: 11px; max-width: calc(100% - 24px); }
+  .ready-carousel__toolbar { flex-wrap: wrap; gap: 8px; }
+  .ready-carousel__controls { margin-left: auto; }
+  .planner-preview__swatches { gap: 8px; }
+  .dealer-partners__facts { gap: 12px; }
+  .demo-panel .button { font-size: 13px; gap: 10px; }
+  .demo-chat__questions { gap: 5px; }
+  .demo-chat__question { padding-inline: 9px; }
+}
+@media (max-width: 767px) and (max-height: 500px) {
+  .demo-chat { max-height: 140px; }
+  .demo-float { min-height: 48px; width: 48px; }
+}

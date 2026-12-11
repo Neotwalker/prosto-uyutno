@@ -51,10 +51,10 @@
         </nav>
         <div class="site-header__actions">
           <a class="site-header__planner" href="#planner-configurator"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Собрать проект</span></a>
-          <button type="button" class="icon-button site-header__assistant tooltip-trigger" aria-label="ИИ-помощник" data-tooltip="ИИ-помощник" data-dialog="assistant"><svg class="icon" aria-hidden="true"><use href="#i-assistant"/></svg></button>
-          <button type="button" class="icon-button tooltip-trigger" aria-label="Избранное" data-tooltip="Избранное" data-dialog="favorites"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          <button type="button" class="icon-button site-header__assistant tooltip-trigger" aria-label="ИИ-помощник" data-tooltip="ИИ-помощник" data-dialog="assistant" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-assistant"/></svg></button>
+          <button type="button" class="icon-button tooltip-trigger" aria-label="Избранное" data-tooltip="Избранное" data-dialog="favorites" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           <button type="button" class="icon-button tooltip-trigger" aria-label="Личный кабинет" data-tooltip="Личный кабинет" data-dialog="account"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></button>
-          <button type="button" class="icon-button tooltip-trigger" aria-label="Корзина" data-tooltip="Корзина" data-dialog="cart"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></button>
+          <button type="button" class="icon-button tooltip-trigger" aria-label="Корзина" data-tooltip="Корзина" data-dialog="cart" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></button>
           <button type="button" class="icon-button tooltip-trigger tooltip-trigger--end" aria-label="Заказать обратный звонок" data-tooltip="Обратный звонок" data-dialog="callback" data-request-kind="callback"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></button>
         </div>
       </div>
@@ -85,8 +85,8 @@
       <div class="hero__visual" data-carousel aria-label="Интерьерные референсы фабрики" aria-roledescription="карусель">
         <div class="hero__frames">
           <figure class="hero__slide hero__slide--active" data-slide aria-hidden="false"><img src="assets/images/living.webp" width="881" height="469" alt="Гостиная с графитовыми фасадами, встроенными системами хранения и естественным светом" fetchpriority="high"></figure>
-          <figure class="hero__slide" data-slide aria-hidden="true"><img src="assets/images/kitchen.webp" width="1010" height="387" alt="Кухня и гостиная с древесными фасадами и светлой столешницей"></figure>
-          <figure class="hero__slide" data-slide aria-hidden="true"><img src="assets/images/commercial.webp" width="1280" height="445" alt="Коммерческий интерьер с деревянными панелями и зоной отдыха"></figure>
+          <figure class="hero__slide" data-slide aria-hidden="true"><img src="assets/images/kitchen.webp" fetchpriority="low" decoding="async" width="1010" height="387" alt="Кухня и гостиная с древесными фасадами и светлой столешницей"></figure>
+          <figure class="hero__slide" data-slide aria-hidden="true"><img src="assets/images/commercial.webp" fetchpriority="low" decoding="async" width="1280" height="445" alt="Коммерческий интерьер с деревянными панелями и зоной отдыха"></figure>
         </div>
         <div class="hero__photo-label"><span class="hero__photo-dot"></span><span data-slide-caption>Интерьер для дома</span></div>
         <div class="hero__controls">
@@ -505,7 +505,7 @@
           </div>
         </div>
         <div class="factory-contacts__map" data-reveal>
-          <iframe class="factory-contacts__map-frame" title="Офис на Яндекс Картах — Москва, улица Бажова, 17, строение 1" src="https://yandex.ru/map-widget/v1/?ll=37.6663399%2C55.8386080&amp;pt=37.6663399%2C55.8386080%2Cpm2rdm&amp;z=16&amp;scroll=false" width="100%" height="360" loading="lazy" allowfullscreen></iframe>
+          <iframe class="factory-contacts__map-frame" title="Офис на Яндекс Картах — Москва, улица Бажова, 17, строение 1" src="https://yandex.ru/map-widget/v1/?ll=37.6663399%2C55.8386080&amp;pt=37.6663399%2C55.8386080%2Cpm2rdm&amp;z=16&amp;scroll=false" width="640" height="360" loading="lazy" allowfullscreen></iframe>
         </div>
       </div>
     </section>

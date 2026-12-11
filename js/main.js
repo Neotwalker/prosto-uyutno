@@ -951,7 +951,19 @@ function initFancybox() {
     script.remove();
   });
 }
-initFancybox();
+/* On the homepage, keep the gallery CDN out of the initial render path.
+   The native viewer remains available before the optional gallery loads. */
+const deferredGallery = document.querySelector('.hero') && document.querySelector('.project-works');
+if (deferredGallery && 'IntersectionObserver' in window) {
+  const galleryObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    galleryObserver.disconnect();
+    initFancybox();
+  }, { rootMargin: '600px 0px' });
+  galleryObserver.observe(deferredGallery);
+} else {
+  initFancybox();
+}
 
 /* Shared footer document actions: legal files have not yet been provided. */
 document.querySelectorAll('[data-footer-policy]').forEach(control => {
