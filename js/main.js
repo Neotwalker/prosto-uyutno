@@ -625,3 +625,35 @@ function initPlannerPreview(root) {
 }
 
 document.querySelectorAll('[data-planner-preview]').forEach(initPlannerPreview);
+
+
+/* Dealer registration concept: validation only; no SMS, storage or transmission. */
+function initDealerRegistration(form) {
+  const phone = form.elements.phone;
+  const inn = form.elements.inn;
+  const panel = form.closest('.dealer-account__panel');
+  const result = panel?.querySelector('[data-dealer-result]');
+  const submit = form.querySelector('button[type="submit"]');
+  if (!phone || !inn || !result || !submit) return;
+  const validatePhone = () => phone.setCustomValidity(!phone.value || phoneDigits(phone.value).length === phoneMaxDigits ? '' : 'Введите номер телефона полностью (11 цифр).');
+  const applyMask = initPhoneMask(phone, validatePhone);
+  const validateInn = () => {
+    inn.value = inn.value.replace(/\D/g, '').slice(0, 12);
+    inn.setCustomValidity(!inn.value || /^(?:[0-9]{10}|[0-9]{12})$/.test(inn.value) ? '' : 'Введите ИНН из 10 или 12 цифр.');
+  };
+  inn.addEventListener('input', validateInn);
+  form.querySelector('[data-policy-placeholder]')?.addEventListener('click', event => event.preventDefault());
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    applyMask(); validatePhone(); validateInn();
+    if (!form.reportValidity()) return;
+    form.reset(); form.hidden = true; result.hidden = false;
+    result.focus({ preventScroll: true });
+  });
+  result.querySelector('[data-dealer-reset]')?.addEventListener('click', () => {
+    result.hidden = true; form.hidden = false;
+    phone.setCustomValidity(''); inn.setCustomValidity(''); phone.focus();
+  });
+  submit.disabled = false;
+}
+document.querySelectorAll('[data-dealer-form]').forEach(initDealerRegistration);

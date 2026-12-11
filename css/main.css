@@ -790,3 +790,46 @@ html:has(.dialog[open]) { overflow: hidden; }
 
 /* Temporary standalone page layout; shared header, form and design tokens. */
 .page-preview { padding-block: var(--section-space); min-height: 50vh; }
+
+/* Dealer partnerships and registration — shared typography and form controls. */
+.dealer-partners { padding-block: var(--section-space); }
+.dealer-partners__layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: stretch; gap: clamp(32px, 5vw, 80px); }
+.dealer-partners__offer { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; background: var(--text); color: var(--surface); padding: clamp(28px, 4vw, 56px); }
+.dealer-partners__label { color: #e6b9aa; font-size: 11px; font-weight: 600; letter-spacing: .13em; }
+.dealer-partners__statement { margin: 24px 0 0; font: 500 clamp(34px, 3.5vw, 54px)/1.07 var(--font-display); letter-spacing: -.025em; }
+.dealer-partners__statement em { color: #e6b9aa; font-weight: inherit; }
+.dealer-partners__copy { margin-top: 20px; max-width: 420px; color: #eee9e2; font-size: 15px; line-height: 1.65; }
+.dealer-partners__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: 100%; margin-top: 32px; padding-block: 20px; border-block: 1px solid rgb(255 255 255 / .22); }
+.dealer-partners__fact { display: grid; gap: 7px; }
+.dealer-partners__fact strong { font: 500 clamp(28px, 3vw, 42px)/1 var(--font-display); }
+.dealer-partners__fact span { font-size: 12px; color: #eee9e2; line-height: 1.5; }
+.dealer-partners__button { margin-top: auto; margin-bottom: 0; background: var(--surface); color: var(--text); border-color: var(--surface); width: min(100%, 300px); }
+.dealer-partners__facts + .dealer-partners__button { margin-top: 28px; }
+.dealer-partners__button:is(:hover, :focus-visible) { color: var(--surface); background: var(--accent-strong); border-color: var(--accent-strong); outline-color: #fff; }
+.dealer-partners__details { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.dealer-partners__details-title, .dealer-account__title { margin: 0 0 18px; font: 500 clamp(28px, 2.7vw, 38px)/1.13 var(--font-display); letter-spacing: -.02em; }
+.dealer-partners__benefits { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.dealer-partners__benefit { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.dealer-partners__number { color: var(--accent-strong); font-size: 12px; padding-top: 3px; }
+.dealer-partners__benefit h4 { margin: 0 0 5px; font-size: 15px; font-weight: 600; }
+.dealer-partners__benefit p, .dealer-partners__note { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+.dealer-partners__note { margin-top: 18px; font-size: 12px; }
+.dealer-partners__contact.text-link { align-self: flex-start; margin-top: 6px; }
+.dealer-account { padding-block: var(--section-space); min-height: 66vh; }
+.dealer-account__layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.dealer-account__intro { min-width: 0; padding-block: 24px; }
+.dealer-account__intro > p, .dealer-account__description { color: var(--text-muted); font-size: 15px; line-height: 1.65; }
+.dealer-account__steps { padding-left: 22px; margin: 26px 0 16px; color: var(--text); }
+.dealer-account__steps li { padding-block: 8px; }
+.dealer-account__panel { min-width: 0; padding: clamp(20px, 3vw, 40px); background: var(--warm); border: 1px solid var(--line); scroll-margin-top: 84px; }
+.dealer-account__panel .dealer-account__title { margin-bottom: 10px; }
+.dealer-account__form .button:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 767px) {
+  .dealer-partners__layout, .dealer-account__layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .dealer-partners__offer { padding: 26px 24px; }
+  .dealer-partners__statement { margin-top: 20px; }
+  .dealer-partners__facts { margin-top: 24px; }
+  .dealer-partners__button { width: 100%; }
+  .dealer-account__intro { padding-block: 0; }
+  .dealer-account__panel { scroll-margin-top: 90px; }
+}
