@@ -689,22 +689,28 @@ function initAuthDialog() {
     <div class="dialog__inner">
       <button type="button" class="icon-button dialog__close" aria-label="Закрыть" data-auth-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       <p class="eyebrow"><span class="eyebrow__line"></span> PROSTO&UYUTNO</p>
-      <h2 class="dialog__title" id="auth-dialog-title">Личный кабинет</h2>
-      <p class="dialog__text" data-auth-description>Войдите по номеру телефона.</p>
+      <div class="auth-dialog__heading">
+        <h2 class="dialog__title" id="auth-dialog-title">Личный кабинет</h2>
+        <p class="dialog__text" data-auth-description>Войдите по номеру телефона.</p>
+      </div>
       <div class="auth-dialog__tabs" role="group" aria-label="Вход или регистрация">
         <button class="auth-dialog__tab" type="button" data-auth-mode="login" aria-pressed="true">Вход</button>
         <button class="auth-dialog__tab" type="button" data-auth-mode="register" aria-pressed="false">Регистрация</button>
       </div>
       <form class="request-form auth-dialog__form" data-auth-form method="post" action="#">
-        <fieldset class="auth-dialog__roles" data-auth-roles hidden>
+        <div class="auth-dialog__slot" data-auth-slot="roles" aria-hidden="true" inert><div class="auth-dialog__slot-inner">
+        <fieldset class="auth-dialog__roles" data-auth-roles disabled>
           <legend class="request-form__label">Тип аккаунта</legend>
           <div class="auth-dialog__role-options">
             <label class="auth-dialog__role"><input type="radio" name="role" value="buyer" checked><span>Покупатель</span></label>
             <label class="auth-dialog__role"><input type="radio" name="role" value="dealer"><span>Дилер</span></label>
           </div>
         </fieldset>
-        <label class="request-form__field"><span class="request-form__label">Телефон <span aria-hidden="true">*</span></span><input class="request-form__input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___ __-__" maxlength="18" required></label>
-        <label class="request-form__field" data-auth-inn hidden><span class="request-form__label">ИНН <span aria-hidden="true">*</span></span><input class="request-form__input" type="text" name="inn" inputmode="numeric" autocomplete="off" placeholder="10 или 12 цифр" maxlength="12" pattern="[0-9]{10}|[0-9]{12}" disabled></label>
+        </div></div>
+        <label class="request-form__field auth-dialog__phone"><span class="request-form__label">Телефон <span aria-hidden="true">*</span></span><input class="request-form__input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___ __-__" maxlength="18" required></label>
+        <div class="auth-dialog__slot" data-auth-slot="inn" aria-hidden="true" inert><div class="auth-dialog__slot-inner">
+        <label class="request-form__field" data-auth-inn><span class="request-form__label">ИНН <span aria-hidden="true">*</span></span><input class="request-form__input" type="text" name="inn" inputmode="numeric" autocomplete="off" placeholder="10 или 12 цифр" maxlength="12" pattern="[0-9]{10}|[0-9]{12}" disabled></label>
+        </div></div>
         <div class="request-form__consent"><input class="request-form__checkbox" type="checkbox" id="auth-consent" name="consent" value="yes" required aria-describedby="auth-policy"><div class="request-form__consent-copy"><label for="auth-consent">Даю согласие на обработку персональных данных.</label><a class="request-form__policy" id="auth-policy" href="#" data-policy-placeholder>Политика обработки персональных данных</a></div></div>
         <button class="button button--primary request-form__submit" type="submit">Получить код <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </form>
@@ -713,7 +719,11 @@ function initAuthDialog() {
   const form = auth.querySelector('[data-auth-form]');
   const phone = form.elements.phone, inn = form.elements.inn;
   const roles = auth.querySelector('[data-auth-roles]');
-  const innField = auth.querySelector('[data-auth-inn]');
+  const roleSlot = auth.querySelector('[data-auth-slot=roles]');
+  const innSlot = auth.querySelector('[data-auth-slot=inn]');
+  const heading = auth.querySelector('.auth-dialog__heading');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let headingMotion = null;
   const close = auth.querySelector('[data-auth-close]');
   const title = auth.querySelector('#auth-dialog-title');
   const description = auth.querySelector('[data-auth-description]');
@@ -724,19 +734,39 @@ function initAuthDialog() {
     inn.value = phoneDigits(inn.value).slice(0, 12);
     inn.setCustomValidity(!inn.value || /^(?:[0-9]{10}|[0-9]{12})$/.test(inn.value) ? '' : 'Введите ИНН из 10 или 12 цифр.');
   };
+  const setSlot = (slot, expanded) => {
+    slot.classList.toggle('auth-dialog__slot--expanded', expanded);
+    slot.inert = !expanded;
+    slot.setAttribute('aria-hidden', String(!expanded));
+  };
   function update() {
+    // Measure the rendered height before interrupting an active animation.
+    const animate = auth.open && !reducedMotion.matches && typeof heading.animate === 'function';
+    const from = animate ? heading.getBoundingClientRect().height : 0;
+    headingMotion?.cancel();
+    headingMotion = null;
     const registering = mode === 'register';
     const dealer = registering && form.elements.role.value === 'dealer';
-    roles.hidden = !registering;
+    setSlot(roleSlot, registering);
     roles.disabled = !registering;
-    innField.hidden = !dealer;
+    setSlot(innSlot, dealer);
     inn.disabled = !dealer;
     inn.required = dealer;
     if (!dealer) inn.setCustomValidity('');
     else validateInn();
-    title.textContent = dealer ? 'Регистрация дилера' : registering ? 'Регистрация' : 'Личный кабинет';
+    const nextTitle = dealer ? 'Регистрация дилера' : registering ? 'Регистрация' : 'Личный кабинет';
+    const changed = title.textContent !== nextTitle;
+    title.textContent = nextTitle;
     description.textContent = dealer ? 'Укажите телефон и ИНН вашей компании.' : registering ? 'Создайте аккаунт по номеру телефона.' : 'Войдите по номеру телефона.';
     auth.querySelectorAll('[data-auth-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.authMode === mode)));
+    if (animate) {
+      const to = heading.getBoundingClientRect().height;
+      if (Math.abs(to - from) > .5 || changed) {
+        const options = { duration: 420, easing: 'cubic-bezier(.45, 0, .25, 1)' };
+        headingMotion = heading.animate([{ height: `${from}px`, opacity: changed ? .75 : 1 }, { height: `${to}px`, opacity: 1 }], options);
+        headingMotion.onfinish = () => { headingMotion = null; };
+      }
+    }
   }
   function open(kind, trigger) {
     if (auth.open) return;
@@ -772,6 +802,8 @@ function initAuthDialog() {
   auth.addEventListener('click', event => { if (event.target === auth) { const r = auth.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) auth.close(); } });
   auth.addEventListener('close', () => {
     if (auth.open) return;
+    headingMotion?.cancel();
+    headingMotion = null;
     if (toastStack && auth.contains(toastStack)) {
       if (toastStack.matches(':popover-open')) toastStack.hidePopover();
       toastStack.replaceChildren(); document.body.append(toastStack);
@@ -779,6 +811,8 @@ function initAuthDialog() {
     form.reset(); phone.setCustomValidity(''); inn.setCustomValidity('');
     focusBefore?.focus({ preventScroll: true });
   });
+  window.addEventListener('resize', () => { headingMotion?.cancel(); headingMotion = null; }, { passive: true });
+  reducedMotion.addEventListener('change', () => { headingMotion?.cancel(); headingMotion = null; });
   // Compatibility with the previously published registration URL.
   if (location.hash === '#dealer-registration') {
     history.replaceState(null, '', location.pathname + location.search + '#dealer-partners');
