@@ -616,7 +616,7 @@ html:has(.dialog[open]) { overflow: hidden; }
 .dialog--request .dialog__title { font-weight: 500; }
 .dialog--request .dialog__text { font-size: 14px; color: var(--text-muted); margin-top: 12px; }
 .request-form { display: grid; gap: 16px; margin-top: 24px; }
-.request-form[hidden], .request-form__result[hidden], [data-dialog-info][hidden] { display: none; }
+.request-form[hidden], [data-dialog-info][hidden] { display: none; }
 .request-form__field { display: grid; gap: 7px; min-width: 0; }
 .request-form__label { font-size: 13px; font-weight: 600; }
 .request-form__label > span { color: var(--accent-strong); }
@@ -660,8 +660,6 @@ html:has(.dialog[open]) { overflow: hidden; }
 .request-form__policy { display: inline; color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; transition: color var(--fast) var(--ease); }
 .request-form__policy:is(:hover, :focus-visible) { color: var(--text); }
 .request-form__submit { width: 100%; }
-.request-form__result { display: grid; gap: 16px; margin-top: 24px; color: var(--text-muted); }
-.request-form__result-title { font: 500 28px/1.15 var(--font-display); color: var(--text); }
 @media (max-width: 479px) { .dialog--request .dialog__inner { padding: 36px 20px 24px; } .dialog--request .dialog__title { font-size: 32px; } .request-form { gap: 12px; margin-top: 18px; } }
 .dialog[open] { animation: dialog-in var(--normal) var(--ease) both; }
 .dialog[open]::backdrop { animation: backdrop-in var(--normal) var(--ease) both; }
@@ -807,29 +805,53 @@ html:has(.dialog[open]) { overflow: hidden; }
 .dealer-partners__facts + .dealer-partners__button { margin-top: 28px; }
 .dealer-partners__button:is(:hover, :focus-visible) { color: var(--surface); background: var(--accent-strong); border-color: var(--accent-strong); outline-color: #fff; }
 .dealer-partners__details { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
-.dealer-partners__details-title, .dealer-account__title { margin: 0 0 18px; font: 500 clamp(28px, 2.7vw, 38px)/1.13 var(--font-display); letter-spacing: -.02em; }
+.dealer-partners__details-title { margin: 0 0 18px; font: 500 clamp(28px, 2.7vw, 38px)/1.13 var(--font-display); letter-spacing: -.02em; }
 .dealer-partners__benefits { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .dealer-partners__benefit { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding-block: 16px; border-bottom: 1px solid var(--line); }
 .dealer-partners__number { color: var(--accent-strong); font-size: 12px; padding-top: 3px; }
 .dealer-partners__benefit h4 { margin: 0 0 5px; font-size: 15px; font-weight: 600; }
-.dealer-partners__benefit p, .dealer-partners__note { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-.dealer-partners__note { margin-top: 18px; font-size: 12px; }
+.dealer-partners__benefit p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
 .dealer-partners__contact.text-link { align-self: flex-start; margin-top: 6px; }
-.dealer-account { padding-block: var(--section-space); min-height: 66vh; }
-.dealer-account__layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
-.dealer-account__intro { min-width: 0; padding-block: 24px; }
-.dealer-account__intro > p, .dealer-account__description { color: var(--text-muted); font-size: 15px; line-height: 1.65; }
-.dealer-account__steps { padding-left: 22px; margin: 26px 0 16px; color: var(--text); }
-.dealer-account__steps li { padding-block: 8px; }
-.dealer-account__panel { min-width: 0; padding: clamp(20px, 3vw, 40px); background: var(--warm); border: 1px solid var(--line); scroll-margin-top: 84px; }
-.dealer-account__panel .dealer-account__title { margin-bottom: 10px; }
-.dealer-account__form .button:disabled { opacity: .6; cursor: not-allowed; }
 @media (max-width: 767px) {
-  .dealer-partners__layout, .dealer-account__layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .dealer-partners__layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .dealer-partners__offer { padding: 26px 24px; }
   .dealer-partners__statement { margin-top: 20px; }
   .dealer-partners__facts { margin-top: 24px; }
   .dealer-partners__button { width: 100%; }
-  .dealer-account__intro { padding-block: 0; }
-  .dealer-account__panel { scroll-margin-top: 90px; }
 }
+
+/* Shared authentication dialog and notifications. */
+.auth-dialog .dialog__inner { padding-top: 42px; }
+.auth-dialog__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 22px; border-bottom: 1px solid var(--line); }
+.auth-dialog__tab { min-height: 46px; background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--text-muted); font-size: 14px; transition: color var(--fast) var(--ease), border-color var(--normal) var(--ease), background-color var(--fast) var(--ease); }
+.auth-dialog__tab:is(:hover, :focus-visible) { color: var(--accent-strong); }
+.auth-dialog__tab[aria-pressed="true"] { color: var(--text); border-color: var(--accent-strong); font-weight: 600; }
+.auth-dialog__roles { margin: 0; padding: 0; border: 0; min-width: 0; }
+.auth-dialog__roles legend { margin-bottom: 8px; padding: 0; }
+.auth-dialog__role-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.auth-dialog__role { position: relative; min-width: 0; cursor: pointer; }
+.auth-dialog__role input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.auth-dialog__role span { min-height: 44px; display: grid; place-items: center; padding: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 13px; transition: border-color var(--normal) var(--ease), background-color var(--normal) var(--ease), color var(--fast) var(--ease); }
+.auth-dialog__role input:checked + span { border-color: var(--accent-strong); background: #f0e5df; color: var(--accent-strong); }
+.auth-dialog__role:is(:hover, :focus-within) span { border-color: var(--accent-strong); }
+.auth-dialog__role input:focus-visible + span { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+.auth-dialog [hidden] { display: none; }
+.auth-dialog__form { margin-top: 20px; }
+.auth-dialog__form .button:disabled { opacity: .6; cursor: not-allowed; }
+.toast-stack { position: fixed; top: max(20px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right)); bottom: auto; left: auto; width: min(390px, calc(100vw - 40px)); height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); overflow: visible; z-index: 1000; pointer-events: none; }
+.toast-stack:empty { display: none; }
+.toast-stack::backdrop { display: none; }
+.toast { display: grid; grid-template-columns: 24px minmax(0, 1fr) 32px; align-items: start; gap: 12px; padding: 16px 12px 16px 16px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--toast-color, var(--accent-strong)); box-shadow: 0 8px 26px rgb(51 51 48 / .13); pointer-events: auto; animation: toast-in var(--normal) var(--ease) both; }
+.toast--success { --toast-color: #52715c; }
+.toast--error { --toast-color: #a44f47; }
+.toast--warning { --toast-color: #947044; }
+.toast--info { --toast-color: var(--accent-strong); }
+.toast__icon { width: 22px; height: 22px; color: var(--toast-color); margin-top: 1px; }
+.toast__title { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.toast__message { margin-top: 4px; font-size: 12px; color: var(--text-muted); line-height: 1.55; overflow-wrap: anywhere; }
+.toast__close.icon-button { width: 32px; height: 32px; margin-top: -5px; }
+.toast__close .icon { width: 17px; height: 17px; }
+.toast--closing { animation: toast-out var(--fast) var(--ease) both; pointer-events: none; }
+@keyframes toast-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(16px); } }
+@media (max-width: 479px) { .toast-stack { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: min(390px, calc(100vw - 24px)); } .auth-dialog .dialog__inner { padding-top: 36px; } }

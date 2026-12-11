@@ -70,7 +70,6 @@ let previousFocus = null;
 let mobileMenuController = null;
 if (modal) {
   const form = modal.querySelector('[data-request-form]');
-  const result = modal.querySelector('[data-request-result]');
   const info = modal.querySelector('[data-dialog-info]');
   form.querySelector('[data-policy-placeholder]')?.addEventListener('click', (event) => event.preventDefault());
   const phone = form.elements.phone;
@@ -93,13 +92,12 @@ if (modal) {
     if (!form.reportValidity()) return;
     // Demo only: never transmit, persist or log personal data.
     form.reset();
-    form.hidden = true;
-    result.hidden = false;
-    result.focus({ preventScroll: true });
+    modal.close();
+    showToast('Форма заполнена', 'Проверка пройдена. В дизайн-концепции заявка не отправлена.', 'info');
   });
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-dialog]');
-    if (!trigger || !messages[trigger.dataset.dialog] || modal.open) return;
+    if (!trigger || trigger.dataset.dialog === 'account' || !messages[trigger.dataset.dialog] || modal.open) return;
     const type = trigger.dataset.dialog;
     const [title, text] = messages[type];
     const collection = trigger.dataset.readyTitle;
@@ -108,7 +106,6 @@ if (modal) {
     form.reset();
     phone.setCustomValidity('');
     name.setCustomValidity('');
-    result.hidden = true;
     form.hidden = !isRequest;
     info.hidden = isRequest;
     modal.classList.toggle('dialog--request', isRequest);
@@ -627,33 +624,168 @@ function initPlannerPreview(root) {
 document.querySelectorAll('[data-planner-preview]').forEach(initPlannerPreview);
 
 
-/* Dealer registration concept: validation only; no SMS, storage or transmission. */
-function initDealerRegistration(form) {
-  const phone = form.elements.phone;
-  const inn = form.elements.inn;
-  const panel = form.closest('.dealer-account__panel');
-  const result = panel?.querySelector('[data-dealer-result]');
-  const submit = form.querySelector('button[type="submit"]');
-  if (!phone || !inn || !result || !submit) return;
+/* Shared toast component. Native popover keeps notifications above open dialogs. */
+let toastStack = null;
+function showToast(title, message, type = 'info') {
+  const allowed = ['info', 'success', 'warning', 'error'];
+  if (!allowed.includes(type)) type = 'info';
+  if (!toastStack) {
+    toastStack = document.createElement('div');
+    toastStack.className = 'toast-stack';
+    toastStack.setAttribute('role', 'region');
+    toastStack.setAttribute('aria-label', 'Уведомления');
+    if (typeof toastStack.showPopover === 'function') toastStack.setAttribute('popover', 'manual');
+  }
+  const activeDialog = document.querySelector('dialog:modal');
+  const hasPopover = typeof toastStack.showPopover === 'function';
+  const parent = activeDialog && hasPopover ? activeDialog : document.body;
+  if (toastStack.parentElement !== parent) {
+    if (hasPopover && toastStack.matches(':popover-open')) toastStack.hidePopover();
+    parent.append(toastStack);
+  }
+  const previous = [...toastStack.children].find(el => el.dataset.message === title + '\n' + message && !el.classList.contains('toast--closing'));
+  if (previous) { previous.remove(); }
+  while (toastStack.children.length >= 3) toastStack.firstElementChild.remove();
+  const item = document.createElement('div');
+  item.className = `toast toast--${type}`;
+  item.dataset.message = title + '\n' + message;
+  const symbols = { info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>', success: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', warning: '<path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3h.01"/>', error: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>' };
+  item.innerHTML = `<svg class="icon toast__icon" viewBox="0 0 24 24" aria-hidden="true">${symbols[type]}</svg><div class="toast__content"><p class="toast__title"></p><p class="toast__message"></p></div><button type="button" class="icon-button toast__close" aria-label="Закрыть уведомление"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>`;
+  const content = item.querySelector('.toast__content');
+  content.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  content.setAttribute('aria-atomic', 'true');
+  toastStack.append(item);
+  if (hasPopover && !toastStack.matches(':popover-open')) toastStack.showPopover();
+  item.querySelector('.toast__title').textContent = title;
+  item.querySelector('.toast__message').textContent = message;
+  let timer;
+  const dismiss = () => {
+    clearTimeout(timer);
+    if (!item.isConnected || item.classList.contains('toast--closing')) return;
+    item.classList.add('toast--closing');
+    const remove = () => {
+      item.remove();
+      if (!toastStack.children.length && hasPopover && toastStack.matches(':popover-open')) toastStack.hidePopover();
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) remove();
+    else { item.addEventListener('animationend', remove, { once: true }); setTimeout(remove, 400); }
+  };
+  const resume = () => { clearTimeout(timer); timer = setTimeout(dismiss, 6500); };
+  item.addEventListener('pointerenter', () => clearTimeout(timer));
+  item.addEventListener('pointerleave', () => { if (!item.contains(document.activeElement)) resume(); });
+  item.addEventListener('focusin', () => clearTimeout(timer));
+  item.addEventListener('focusout', event => { if (!item.contains(event.relatedTarget) && !item.matches(':hover')) resume(); });
+  item.querySelector('.toast__close').addEventListener('click', dismiss);
+  resume();
+}
+
+/* Authentication is shared by all pages; no credentials are sent or stored in the concept. */
+function initAuthDialog() {
+  const auth = document.createElement('dialog');
+  auth.className = 'dialog dialog--request auth-dialog';
+  auth.id = 'auth-dialog';
+  auth.setAttribute('aria-labelledby', 'auth-dialog-title');
+  auth.innerHTML = `
+    <div class="dialog__inner">
+      <button type="button" class="icon-button dialog__close" aria-label="Закрыть" data-auth-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p class="eyebrow"><span class="eyebrow__line"></span> PROSTO&UYUTNO</p>
+      <h2 class="dialog__title" id="auth-dialog-title">Личный кабинет</h2>
+      <p class="dialog__text" data-auth-description>Войдите по номеру телефона.</p>
+      <div class="auth-dialog__tabs" role="group" aria-label="Вход или регистрация">
+        <button class="auth-dialog__tab" type="button" data-auth-mode="login" aria-pressed="true">Вход</button>
+        <button class="auth-dialog__tab" type="button" data-auth-mode="register" aria-pressed="false">Регистрация</button>
+      </div>
+      <form class="request-form auth-dialog__form" data-auth-form method="post" action="#">
+        <fieldset class="auth-dialog__roles" data-auth-roles hidden>
+          <legend class="request-form__label">Тип аккаунта</legend>
+          <div class="auth-dialog__role-options">
+            <label class="auth-dialog__role"><input type="radio" name="role" value="buyer" checked><span>Покупатель</span></label>
+            <label class="auth-dialog__role"><input type="radio" name="role" value="dealer"><span>Дилер</span></label>
+          </div>
+        </fieldset>
+        <label class="request-form__field"><span class="request-form__label">Телефон <span aria-hidden="true">*</span></span><input class="request-form__input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___ __-__" maxlength="18" required></label>
+        <label class="request-form__field" data-auth-inn hidden><span class="request-form__label">ИНН <span aria-hidden="true">*</span></span><input class="request-form__input" type="text" name="inn" inputmode="numeric" autocomplete="off" placeholder="10 или 12 цифр" maxlength="12" pattern="[0-9]{10}|[0-9]{12}" disabled></label>
+        <div class="request-form__consent"><input class="request-form__checkbox" type="checkbox" id="auth-consent" name="consent" value="yes" required aria-describedby="auth-policy"><div class="request-form__consent-copy"><label for="auth-consent">Даю согласие на обработку персональных данных.</label><a class="request-form__policy" id="auth-policy" href="#" data-policy-placeholder>Политика обработки персональных данных</a></div></div>
+        <button class="button button--primary request-form__submit" type="submit">Получить код <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+    </div>`;
+  document.body.append(auth);
+  const form = auth.querySelector('[data-auth-form]');
+  const phone = form.elements.phone, inn = form.elements.inn;
+  const roles = auth.querySelector('[data-auth-roles]');
+  const innField = auth.querySelector('[data-auth-inn]');
+  const close = auth.querySelector('[data-auth-close]');
+  const title = auth.querySelector('#auth-dialog-title');
+  const description = auth.querySelector('[data-auth-description]');
+  let mode = 'login', focusBefore = null;
   const validatePhone = () => phone.setCustomValidity(!phone.value || phoneDigits(phone.value).length === phoneMaxDigits ? '' : 'Введите номер телефона полностью (11 цифр).');
   const applyMask = initPhoneMask(phone, validatePhone);
   const validateInn = () => {
-    inn.value = inn.value.replace(/\D/g, '').slice(0, 12);
+    inn.value = phoneDigits(inn.value).slice(0, 12);
     inn.setCustomValidity(!inn.value || /^(?:[0-9]{10}|[0-9]{12})$/.test(inn.value) ? '' : 'Введите ИНН из 10 или 12 цифр.');
   };
-  inn.addEventListener('input', validateInn);
-  form.querySelector('[data-policy-placeholder]')?.addEventListener('click', event => event.preventDefault());
-  form.addEventListener('submit', event => {
+  function update() {
+    const registering = mode === 'register';
+    const dealer = registering && form.elements.role.value === 'dealer';
+    roles.hidden = !registering;
+    roles.disabled = !registering;
+    innField.hidden = !dealer;
+    inn.disabled = !dealer;
+    inn.required = dealer;
+    if (!dealer) inn.setCustomValidity('');
+    else validateInn();
+    title.textContent = dealer ? 'Регистрация дилера' : registering ? 'Регистрация' : 'Личный кабинет';
+    description.textContent = dealer ? 'Укажите телефон и ИНН вашей компании.' : registering ? 'Создайте аккаунт по номеру телефона.' : 'Войдите по номеру телефона.';
+    auth.querySelectorAll('[data-auth-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.authMode === mode)));
+  }
+  function open(kind, trigger) {
+    if (auth.open) return;
+    focusBefore = trigger || document.activeElement;
+    if (mobileMenuController?.contains(trigger)) {
+      focusBefore = mobileMenuController.trigger;
+      mobileMenuController.close({ immediate: true, restoreFocus: false });
+    }
+    form.reset(); phone.setCustomValidity(''); inn.setCustomValidity('');
+    mode = kind === 'login' ? 'login' : 'register';
+    form.elements.role.value = kind === 'dealer' ? 'dealer' : 'buyer';
+    update(); auth.showModal(); close.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-dialog="account"]').forEach(button => { button.setAttribute('aria-haspopup', 'dialog'); button.setAttribute('aria-controls', auth.id); });
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-auth-open], [data-dialog="account"]');
+    if (!trigger) return;
     event.preventDefault();
-    applyMask(); validatePhone(); validateInn();
+    open(trigger.dataset.authOpen || 'login', trigger);
+  });
+  auth.querySelectorAll('[data-auth-mode]').forEach(button => button.addEventListener('click', () => { mode = button.dataset.authMode; update(); }));
+  roles.addEventListener('change', update);
+  inn.addEventListener('input', validateInn);
+  form.querySelector('[data-policy-placeholder]').addEventListener('click', event => event.preventDefault());
+  form.addEventListener('submit', event => {
+    event.preventDefault(); applyMask(); validatePhone(); if (!inn.disabled) validateInn();
     if (!form.reportValidity()) return;
-    form.reset(); form.hidden = true; result.hidden = false;
-    result.focus({ preventScroll: true });
+    // Do not simulate a successful authentication or actual SMS dispatch.
+    if (typeof HTMLElement.prototype.showPopover !== 'function') auth.close();
+    showToast('SMS-сервис не подключён', 'Данные проверены. Код не отправлен, вход и регистрация не выполнены.', 'info');
   });
-  result.querySelector('[data-dealer-reset]')?.addEventListener('click', () => {
-    result.hidden = true; form.hidden = false;
-    phone.setCustomValidity(''); inn.setCustomValidity(''); phone.focus();
+  close.addEventListener('click', () => auth.close());
+  auth.addEventListener('click', event => { if (event.target === auth) { const r = auth.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) auth.close(); } });
+  auth.addEventListener('close', () => {
+    if (auth.open) return;
+    if (toastStack && auth.contains(toastStack)) {
+      if (toastStack.matches(':popover-open')) toastStack.hidePopover();
+      toastStack.replaceChildren(); document.body.append(toastStack);
+    }
+    form.reset(); phone.setCustomValidity(''); inn.setCustomValidity('');
+    focusBefore?.focus({ preventScroll: true });
   });
-  submit.disabled = false;
+  // Compatibility with the previously published registration URL.
+  if (location.hash === '#dealer-registration') {
+    history.replaceState(null, '', location.pathname + location.search + '#dealer-partners');
+    open('dealer', document.querySelector('[data-auth-open="dealer"]'));
+  } else if (location.hash === '#auth-login') {
+    history.replaceState(null, '', location.pathname + location.search);
+    open('login', document.querySelector('[data-dialog="account"]'));
+  }
 }
-document.querySelectorAll('[data-dealer-form]').forEach(initDealerRegistration);
+initAuthDialog();
